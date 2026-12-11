@@ -1,0 +1,254 @@
+
+
+Microchip MPLAB XC8 Assembler V4.00 build 20260614213421 
+                                                                                                           Tue Dec  1 17:03:10 2026
+
+
+     1                           	processor	18F45K22
+     2                           	pagewidth 132
+     3                           	psect	const,global,reloc=2,class=CONST,space=0,delta=1,noexec
+     4                           	psect	smallconst,global,reloc=2,class=SMALLCONST,space=0,delta=1,noexec
+     5                           	psect	mediumconst,global,reloc=2,class=MEDIUMCONST,space=0,delta=1,noexec
+     6                           	psect	rbss,global,class=COMRAM,space=1,delta=1,noexec
+     7                           	psect	bss,global,class=RAM,space=1,delta=1,noexec
+     8                           	psect	rdata,global,class=COMRAM,space=1,delta=1,noexec
+     9                           	psect	irdata,global,reloc=2,class=CODE,space=0,delta=1,noexec
+    10                           	psect	data,global,class=RAM,space=1,delta=1,noexec
+    11                           	psect	idata,global,reloc=2,class=CODE,space=0,delta=1,noexec
+    12                           	psect	nvrram,global,class=COMRAM,space=1,delta=1,noexec
+    13                           	psect	nvbit,global,bit,class=COMRAM,space=1,delta=1,noexec
+    14                           	psect	temp,global,ovrld,class=COMRAM,space=1,delta=1,noexec
+    15                           	psect	struct,global,ovrld,class=COMRAM,space=1,delta=1,noexec
+    16                           	psect	rbit,global,bit,class=COMRAM,space=1,delta=1,noexec
+    17                           	psect	bigbss,global,class=BIGRAM,space=1,delta=1,noexec
+    18                           	psect	bigdata,global,class=BIGRAM,space=1,delta=1,noexec
+    19                           	psect	ibigdata,global,reloc=2,class=CODE,space=0,delta=1,noexec
+    20                           	psect	farbss,global,reloc=2,class=FARRAM,space=0,delta=1,noexec
+    21                           	psect	nvFARRAM,global,reloc=2,class=FARRAM,space=0,delta=1,noexec
+    22                           	psect	fardata,global,reloc=2,class=FARRAM,space=0,delta=1,noexec
+    23                           	psect	ifardata,global,reloc=2,class=CODE,space=0,delta=1,noexec
+    24                           	psect	reset_vec,global,reloc=2,class=CODE,space=0,delta=1
+    25                           	psect	powerup,global,reloc=2,class=CODE,space=0,delta=1
+    26                           	psect	init,global,reloc=2,class=CODE,space=0,delta=1
+    27                           	psect	text,global,reloc=2,class=CODE,space=0,delta=1
+    28                           	psect	clrtext,global,reloc=2,class=CODE,space=0,delta=1
+    29                           	psect	config,global,class=CONFIG,space=4,delta=1,noexec
+    30                           	psect	idloc,global,class=IDLOC,space=5,delta=1,noexec
+    31                           	psect	intcode,global,reloc=2,class=CODE,space=0,delta=1
+    32                           	psect	sivt_hi,global,reloc=2,class=CODE,space=0,delta=1
+    33                           	psect	intcode_body,global,reloc=2,class=CODE,space=0,delta=1
+    34                           	psect	intcodelo,global,reloc=2,class=CODE,space=0,delta=1
+    35                           	psect	sivt_lo,global,reloc=2,class=CODE,space=0,delta=1
+    36                           	psect	intret,global,reloc=2,class=CODE,space=0,delta=1
+    37                           	psect	intentry,global,reloc=2,class=CODE,space=0,delta=1
+    38                           	psect	intsave_regs,global,class=BIGRAM,space=1,delta=1
+    39                           	psect	eeprom_data,global,class=EEDATA,space=0,delta=1,noexec
+    40                           	psect	ramtop,global,class=RAM,space=0,delta=1,noexec
+    41                           	psect	stack,global,class=STACK,space=2,delta=1,noexec
+    42                           	psect	heap,global,class=HEAP,space=7,delta=1,noexec
+    43                           	psect	comram,global,class=COMRAM,space=1,delta=1
+    44                           	psect	abs1,global,class=ABS1,space=1,delta=1
+    45                           	psect	bigram,global,class=BIGRAM,space=1,delta=1
+    46                           	psect	ram,global,class=RAM,space=1,delta=1
+    47                           	psect	bank0,global,class=BANK0,space=1,delta=1
+    48                           	psect	bank1,global,class=BANK1,space=1,delta=1
+    49                           	psect	bank2,global,class=BANK2,space=1,delta=1
+    50                           	psect	bank3,global,class=BANK3,space=1,delta=1
+    51                           	psect	bank4,global,class=BANK4,space=1,delta=1
+    52                           	psect	bank5,global,class=BANK5,space=1,delta=1
+    53                           	psect	sfr,global,class=SFR,space=1,delta=1
+    54                           	psect	bigsfr,global,class=BIGSFR,space=1,delta=1
+    55                           
+    56                           ; Microchip MPLAB XC8 C Compiler V4.00
+    57                           ; Copyright (C) 2026 Microchip Technology Inc.
+    58                           ; Auto-generated runtime startup code for final link stage.
+    59                           ;
+    60                           ; Compiler options:
+    61                           ;
+    62                           ; -q --opt=none --chip=18f45k22 \
+    63                           ; -Mdist/default/production/test.X.production.map \
+    64                           ; -DXPRJ_default=default -L--defsym=__MPLAB_BUILD=1 \
+    65                           ; --dfp=C:/Program Files/Microchip/MPLABX/v6.35/packs/Microchip/PIC18F-K_DFP/1.16.308/xc8 \
+    66                           ; --opt=+asmfile --addrqual=ignore -P --warn=-3 --asmlist --std=c99 \
+    67                           ; --output=+elf:multilocs --stack=compiled:auto:auto:auto \
+    68                           ; --summary=+xml --summarydir=dist/default/production/memoryfile.xml \
+    69                           ; -otest.X.production.elf --objdir=dist/default/production \
+    70                           ; --outdir=dist/default/production build/default/production/newmain.p1 \
+    71                           ; build/default/production/lm35.p1 build/default/production/sevenseg.p1 \
+    72                           ; build/default/production/lcd.p1 build/default/production/buttons.p1 \
+    73                           ; build/default/production/menu.p1 build/default/production/settings.p1 \
+    74                           ; build/default/production/heating.p1 build/default/production/rtc.p1 \
+    75                           ; build/default/production/i2c.p1 build/default/production/timer.p1 \
+    76                           ; -L--fixupoverflow=error --rors --icl=auto --callgraph=none \
+    77                           ; --errformat=%f:%l:%c: error: (%n) %s \
+    78                           ; --warnformat=%f:%l:%c: warning: (%n) %s \
+    79                           ; --msgformat=%f:%l:%c: advisory: (%n) %s
+    80                           ;
+    81   000000                     
+    82                           ; Generated 22/04/2026 GMT
+    83                           ; 
+    84                           ; Copyright (c) 2026 Microchip Technology Inc. and its subsidiaries.
+    85                           ; 
+    86                           ; Licensed under the Apache License, Version 2.0 (the "License");
+    87                           ; you may not use this file except in compliance with the License.
+    88                           ; You may obtain a copy of the License at
+    89                           ; 
+    90                           ;   http://www.apache.org/licenses/LICENSE-2.0
+    91                           ; 
+    92                           ; Unless required by applicable law or agreed to in writing, software
+    93                           ; distributed under the License is distributed on an "AS IS" BASIS,
+    94                           ; WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    95                           ; See the License for the specific language governing permissions and
+    96                           ; limitations under the License.
+    97                           ; 
+    98                           ; 
+    99                           ; Code-generator required, PIC18F45K22 Definitions
+   100                           ; 
+   101                           ; SFR Addresses
+   102   000FE0                     bsr             equ	4064
+   103   000FE9                     fsr0            equ	4073
+   104   000FEA                     fsr0h           equ	4074
+   105   000FE9                     fsr0l           equ	4073
+   106   000FE1                     fsr1            equ	4065
+   107   000FE2                     fsr1h           equ	4066
+   108   000FE1                     fsr1l           equ	4065
+   109   000FD9                     fsr2            equ	4057
+   110   000FDA                     fsr2h           equ	4058
+   111   000FD9                     fsr2l           equ	4057
+   112   000FEF                     indf0           equ	4079
+   113   000FE7                     indf1           equ	4071
+   114   000FDF                     indf2           equ	4063
+   115   000FF2                     intcon          equ	4082
+   116   000000                     nvmcon          equ	0
+   117   000FF9                     pcl             equ	4089
+   118   000FFA                     pclath          equ	4090
+   119   000FFB                     pclatu          equ	4091
+   120   000FEB                     plusw0          equ	4075
+   121   000FE3                     plusw1          equ	4067
+   122   000FDB                     plusw2          equ	4059
+   123   000FED                     postdec0        equ	4077
+   124   000FE5                     postdec1        equ	4069
+   125   000FDD                     postdec2        equ	4061
+   126   000FEE                     postinc0        equ	4078
+   127   000FE6                     postinc1        equ	4070
+   128   000FDE                     postinc2        equ	4062
+   129   000FEC                     preinc0         equ	4076
+   130   000FE4                     preinc1         equ	4068
+   131   000FDC                     preinc2         equ	4060
+   132   000FF3                     prod            equ	4083
+   133   000FF4                     prodh           equ	4084
+   134   000FF3                     prodl           equ	4083
+   135   000FD8                     status          equ	4056
+   136   000FF5                     tablat          equ	4085
+   137   000FF6                     tblptr          equ	4086
+   138   000FF7                     tblptrh         equ	4087
+   139   000FF6                     tblptrl         equ	4086
+   140   000FF8                     tblptru         equ	4088
+   141   000FFD                     tosl            equ	4093
+   142   000FE8                     wreg            equ	4072
+   143   000001                     pic18cxx        equ	1
+   144                           
+   145                           	psect	reset_vec
+   146   000000                     
+   147                           ; No powerup routine
+   148                           ; jump to start
+   149   000000  EF1C  F000         	goto	start
+   150   000060                     __accesstop     equ	96
+   151                           
+   152                           ;Initialize the stack pointer (FSR1)
+   153   000000                     stacklo         equ	0
+   154   000000                     stackhi         equ	0
+   155                           
+   156                           	psect	init
+   157   000038                     start:
+   158                           	callstack 0
+   159   000038  EF7F  F00B         	goto	start_initialization	;jump to C runtime clear & initialization
+   160                           
+   161                           	psect	text
+   162   000000                     intlevel0:
+   163                           	callstack 0
+   164   000000                     intlevel1:
+   165                           	callstack 0
+   166   000000                     intlevel2:
+   167                           	callstack 0
+   168   000000                     intlevel3:
+   169                           	callstack 0	; top of RAM usage
+   170                           
+   171                           	psect	ramtop
+   172   000600                     __ramtop:
+   173                           	callstack 0
+   174                           
+   175                           	psect	stack
+   176   000000                     ___sp:
+   177                           	callstack 0
+   178   000000                     ___inthi_sp:
+   179                           	callstack 0
+   180   000000                     ___intlo_sp:
+   181                           	callstack 0
+   182   000000                     ___stack_lo:
+   183                           	callstack 0
+   184   000000                     ___stack_hi:
+   185                           	callstack 0
+   186   000000                     ___inthi_stack_lo:
+   187                           	callstack 0
+   188   000000                     ___inthi_stack_hi:
+   189                           	callstack 0
+   190   000000                     ___intlo_stack_lo:
+   191                           	callstack 0
+   192   000000                     ___intlo_stack_hi:
+   193                           	callstack 0
+   194                           
+   195                           ; No heap to be allocated
+   196                           
+   197                           	psect	heap
+   198   000000                     ___heap_lo      equ	0
+   199   000000                     ___heap_hi      equ	0
+   200                           tosu	equ	0xFFF
+   201                           tosh	equ	0xFFE
+   202                           tosl	equ	0xFFD
+   203                           stkptr	equ	0xFFC
+   204                           pclatu	equ	0xFFB
+   205                           pclath	equ	0xFFA
+   206                           pcl	equ	0xFF9
+   207                           tblptru	equ	0xFF8
+   208                           tblptrh	equ	0xFF7
+   209                           tblptrl	equ	0xFF6
+   210                           tablat	equ	0xFF5
+   211                           prodh	equ	0xFF4
+   212                           prodl	equ	0xFF3
+   213                           indf0	equ	0xFEF
+   214                           postinc0	equ	0xFEE
+   215                           postdec0	equ	0xFED
+   216                           preinc0	equ	0xFEC
+   217                           plusw0	equ	0xFEB
+   218                           fsr0h	equ	0xFEA
+   219                           fsr0l	equ	0xFE9
+   220                           wreg	equ	0xFE8
+   221                           indf1	equ	0xFE7
+   222                           postinc1	equ	0xFE6
+   223                           postdec1	equ	0xFE5
+   224                           preinc1	equ	0xFE4
+   225                           plusw1	equ	0xFE3
+   226                           fsr1h	equ	0xFE2
+   227                           fsr1l	equ	0xFE1
+   228                           bsr	equ	0xFE0
+   229                           indf2	equ	0xFDF
+   230                           postinc2	equ	0xFDE
+   231                           postdec2	equ	0xFDD
+   232                           preinc2	equ	0xFDC
+   233                           plusw2	equ	0xFDB
+   234                           fsr2h	equ	0xFDA
+   235                           fsr2l	equ	0xFD9
+   236                           status	equ	0xFD8
+
+
+Microchip Technology PIC18 Macro Assembler V4.00 build 20260614213421 
+Symbol Table                                                                                               Tue Dec  1 17:03:10 2026
+
+                __S1 003A                 ___sp 0000                 _main 13AA                 start 0038  
+              __HRAM 0000                __LRAM 0001               isa$std 0001     ___inthi_stack_hi 0000  
+   ___inthi_stack_lo 0000               stackhi 0000               stacklo 0000           __accesstop 0060  
+         ___inthi_sp 0000           ___intlo_sp 0000           ___stack_hi 0000           ___stack_lo 0000  
+   ___intlo_stack_hi 0000     ___intlo_stack_lo 0000              __ramtop 0600  start_initialization 16FE  
+          ___heap_hi 0000            ___heap_lo 0000             isa$xinst 0000             intlevel0 0000  
+           intlevel1 0000             intlevel2 0000             intlevel3 0000             reset_vec 0000  

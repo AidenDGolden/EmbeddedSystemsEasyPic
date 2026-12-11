@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-private xmlns="http://www.netbeans.org/ns/project-private/1">
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
+    <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
+        <group>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/lm35.h</file>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/timer.c</file>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/eeprom_cfg.h</file>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/buttons.c</file>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/settings.c</file>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/newmain.c</file>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/settings.h</file>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/lm35.c</file>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/system.h</file>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/eeprom_cfg.c</file>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/i2c.c</file>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/system.c</file>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/menu.c</file>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/buttons.h</file>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/heating.c</file>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/sevenseg.c</file>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/timer.h</file>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/sevenseg.h</file>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/i2c.h</file>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/lcd.c</file>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/rtc.h</file>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/heating.h</file>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/lcd.h</file>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/menu.h</file>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/buzzer.h</file>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/buzzer.c</file>
+            <file>file:/C:/Users/767208/MPLABXProjects/test.X/rtc.c</file>
+        </group>
+    </open-files>
+</project-private>

@@ -1,0 +1,8 @@
+
+18F45K22 Memory Summary:
+    Program space        used  22FAh (  8954) of  8000h bytes   ( 27.3%)
+    Data space           used    51h (    81) of   600h bytes   (  5.3%)
+    Configuration bits   used     4h (     4) of     7h words   ( 57.1%)
+    EEPROM space         used     0h (     0) of   100h bytes   (  0.0%)
+    ID Location space    used     0h (     0) of     8h bytes   (  0.0%)
+
