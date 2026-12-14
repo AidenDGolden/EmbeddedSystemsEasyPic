@@ -1,29 +1,29 @@
 Version 4.0 HI-TECH Software Intermediate Code
-"83 ./i2c.h
-[; ;./i2c.h: 83: void I2C_Start(void);
+"6 ./i2c.h
+[; ;./i2c.h: 6: void I2C_Start(void);
 [v _I2C_Start `(v ~T0 @X0 0 ef ]
-"86
-[; ;./i2c.h: 86: void I2C_Write(unsigned char data);
+"9
+[; ;./i2c.h: 9: void I2C_Write(unsigned char data);
 [v _I2C_Write `(v ~T0 @X0 0 ef1`uc ]
-"85
-[; ;./i2c.h: 85: void I2C_Stop(void);
+"8
+[; ;./i2c.h: 8: void I2C_Stop(void);
 [v _I2C_Stop `(v ~T0 @X0 0 ef ]
 [v F205 `(v ~T0 @X0 1 tf1`ul ]
 "20 C:\Program Files\Microchip\xc8\v4.00\pic\include/builtins.h
 [v __delay `JF205 ~T0 @X0 0 e ]
 [p i __delay ]
-"84 ./i2c.h
-[; ;./i2c.h: 84: void I2C_RepeatedStart(void);
+"7 ./i2c.h
+[; ;./i2c.h: 7: void I2C_RepeatedStart(void);
 [v _I2C_RepeatedStart `(v ~T0 @X0 0 ef ]
-"87
-[; ;./i2c.h: 87: unsigned char I2C_Read(unsigned char ack);
+"10
+[; ;./i2c.h: 10: unsigned char I2C_Read(unsigned char ack);
 [v _I2C_Read `(uc ~T0 @X0 0 ef1`uc ]
-"83 ./system.h
-[; ;./system.h: 83: {
+"7 ./system.h
+[; ;./system.h: 7: {
 [s S873 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 ]
 [n S873 . dayTemp nightTemp dayHour dayMinute nightHour nightMinute windowStartHour windowStartMinute windowEndHour windowEndMinute alarmHour alarmMinute alarmTone heatingEnabled alarmEnabled ]
-"114
-[; ;./system.h: 114: extern SYSTEM_SETTINGS settings;
+"38
+[; ;./system.h: 38: extern SYSTEM_SETTINGS settings;
 [v _settings `S873 ~T0 @X0 0 e ]
 "38 C:/Program Files/Microchip/MPLABX/v6.35/packs/Microchip/PIC18F-K_DFP/1.16.308/xc8\pic\include\proc/pic18f45k22.h
 [; ;C:/Program Files/Microchip/MPLABX/v6.35/packs/Microchip/PIC18F-K_DFP/1.16.308/xc8\pic\include\proc/pic18f45k22.h: 38: __asm("ANSELA equ 0F38h");

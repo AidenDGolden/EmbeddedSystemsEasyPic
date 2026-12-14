@@ -20,10 +20,11 @@ static unsigned char adjustCount = 0;
 
 void Buttons_Init(void)
 {
-    ANSELA = 0x00;
-    TRISAbits.TRISA4 = 1;
-    TRISAbits.TRISA5 = 1;
+    ANSELA = 0x00;          // Make port A digital so the buttons can be read
+    TRISAbits.TRISA4 = 1;   // RA4 is an input (mode button)
+    TRISAbits.TRISA5 = 1;   // RA5 is an input (adjust button)
 }
+
 
 void Buttons_Task(void)
 {
@@ -32,7 +33,7 @@ void Buttons_Task(void)
 
     modeNow = PORTAbits.RA4;
     adjustNow = PORTAbits.RA5;
-
+    
     if(modeNow == 0)
     {
         if(modeCount < 20)
@@ -53,27 +54,28 @@ void Buttons_Task(void)
         prevMode = 1;
     }
 
-    if(adjustNow == 0)
+    if(adjustNow == 0) // Button is being pressed (active low)
     {
-        if(adjustCount < 20)
+        if(adjustCount < 20) // Count how long it has been held
         {
             adjustCount++;
         }
 
-        if(adjustCount == 20 &&
+        if(adjustCount == 20 && 
            prevAdjust == 1)
         {
-            adjustEvent = 1;
-            prevAdjust = 0;
+            adjustEvent = 1; // Held long enough: register one press
+            prevAdjust = 0; // Block repeats until it is released
         }
     }
     else
     {
-        adjustCount = 0;
-        prevAdjust = 1;
+        adjustCount = 0; // Released: reset the counter
+        prevAdjust = 1; // Allow the next press
     }
 }
 
+//Reset switch mode button after press
 unsigned char Button_ModePressed(void)
 {
     if (modeEvent)
@@ -85,6 +87,7 @@ unsigned char Button_ModePressed(void)
     return 0;
 }
 
+//Reset adjust button after press
 unsigned char Button_AdjustPressed(void)
 {
     if (adjustEvent)

@@ -884,73 +884,73 @@ Version 4.0 HI-TECH Software Intermediate Code
 [i F6138
 -> -> 0 `i `uc
 ]
-"64
-[; ;sevenseg.c: 64:     unsigned char digits[4];
+"63
+[; ;sevenseg.c: 63:     unsigned char digits[4];
 [v _digits `uc ~T0 @X0 -> 4 `i a ]
 "66
-[; ;sevenseg.c: 66:     digits[0] =
+[; ;sevenseg.c: 66:     digits[0] = (displayValue / 1000) % 10;
 [e = *U + &U _digits * -> -> -> 0 `i `ui `ux -> -> # *U &U _digits `ui `ux -> % / _displayValue -> -> 1000 `i `ui -> -> 10 `i `ui `uc ]
-"69
-[; ;sevenseg.c: 69:     digits[1] =
+"67
+[; ;sevenseg.c: 67:     digits[1] = (displayValue / 100) % 10;
 [e = *U + &U _digits * -> -> -> 1 `i `ui `ux -> -> # *U &U _digits `ui `ux -> % / _displayValue -> -> 100 `i `ui -> -> 10 `i `ui `uc ]
-"72
-[; ;sevenseg.c: 72:     digits[2] =
+"68
+[; ;sevenseg.c: 68:     digits[2] = (displayValue / 10) % 10;
 [e = *U + &U _digits * -> -> -> 2 `i `ui `ux -> -> # *U &U _digits `ui `ux -> % / _displayValue -> -> 10 `i `ui -> -> 10 `i `ui `uc ]
-"75
-[; ;sevenseg.c: 75:     digits[3] =
+"69
+[; ;sevenseg.c: 69:     digits[3] = displayValue % 10;
 [e = *U + &U _digits * -> -> -> 3 `i `ui `ux -> -> # *U &U _digits `ui `ux -> % _displayValue -> -> 10 `i `ui `uc ]
-"78
-[; ;sevenseg.c: 78:     LATA &= 0xF0;
+"71
+[; ;sevenseg.c: 71:     LATA &= 0xF0;
 [e =& _LATA -> -> 240 `i `Vuc ]
-"80
-[; ;sevenseg.c: 80:     LATD =
+"73
+[; ;sevenseg.c: 73:     LATD = seg_code[digits[position]];
 [e = _LATD *U + &U _seg_code * -> *U + &U _digits * -> F6138 `ux -> -> # *U &U _digits `ui `ux `ux -> -> # *U &U _seg_code `ui `ux ]
-"83
-[; ;sevenseg.c: 83:     if(position == 2)
+"75
+[; ;sevenseg.c: 75:     if(position == 2)
 [e $ ! == -> F6138 `i -> 2 `i 877  ]
-"84
-[; ;sevenseg.c: 84:     {
+"76
+[; ;sevenseg.c: 76:     {
 {
-"85
-[; ;sevenseg.c: 85:         LATD |= 0x80;
+"77
+[; ;sevenseg.c: 77:         LATD |= 0x80;
 [e =| _LATD -> -> 128 `i `Vuc ]
-"86
-[; ;sevenseg.c: 86:     }
+"78
+[; ;sevenseg.c: 78:     }
 }
 [e :U 877 ]
-"88
-[; ;sevenseg.c: 88:     if(position == 0 &&
+"80
+[; ;sevenseg.c: 80:     if(position == 0 && digits[0] == 0)
 [e $ ! && == -> F6138 `i -> 0 `i == -> *U + &U _digits * -> -> -> 0 `i `ui `ux -> -> # *U &U _digits `ui `ux `i -> 0 `i 878  ]
-"90
-[; ;sevenseg.c: 90:     {
+"81
+[; ;sevenseg.c: 81:     {
 {
-"91
-[; ;sevenseg.c: 91:         LATD = 0x00;
+"82
+[; ;sevenseg.c: 82:         LATD = 0x00;
 [e = _LATD -> -> 0 `i `uc ]
-"92
-[; ;sevenseg.c: 92:     }
+"83
+[; ;sevenseg.c: 83:     }
 }
 [e :U 878 ]
-"94
-[; ;sevenseg.c: 94:     LATA = digit_select[position];
+"85
+[; ;sevenseg.c: 85:     LATA = digit_select[position];
 [e = _LATA *U + &U _digit_select * -> F6138 `ux -> -> # *U &U _digit_select `ui `ux ]
-"96
-[; ;sevenseg.c: 96:     position++;
+"87
+[; ;sevenseg.c: 87:     position++;
 [e ++ F6138 -> -> 1 `i `uc ]
-"98
-[; ;sevenseg.c: 98:     if(position >= 4)
+"88
+[; ;sevenseg.c: 88:     if(position >= 4)
 [e $ ! >= -> F6138 `i -> 4 `i 879  ]
-"99
-[; ;sevenseg.c: 99:     {
+"89
+[; ;sevenseg.c: 89:     {
 {
-"100
-[; ;sevenseg.c: 100:         position = 0;
+"90
+[; ;sevenseg.c: 90:         position = 0;
 [e = F6138 -> -> 0 `i `uc ]
-"101
-[; ;sevenseg.c: 101:     }
+"91
+[; ;sevenseg.c: 91:     }
 }
 [e :U 879 ]
-"102
-[; ;sevenseg.c: 102: }
+"92
+[; ;sevenseg.c: 92: }
 [e :UE 876 ]
 }

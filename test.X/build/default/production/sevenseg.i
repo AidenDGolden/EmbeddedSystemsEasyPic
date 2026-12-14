@@ -9808,7 +9808,11 @@ unsigned char __t3rd16on(void);
 # 34 "C:\\Program Files\\Microchip\\xc8\\v4.00\\pic\\include/xc.h" 2 3
 # 10 "sevenseg.c" 2
 # 1 "./sevenseg.h" 1
-# 86 "./sevenseg.h"
+
+
+
+
+
 void SevenSeg_Init(void);
 void SevenSeg_SetValue(unsigned int value);
 void SevenSeg_Task(void);
@@ -9865,33 +9869,24 @@ void SevenSeg_SetValue(unsigned int value)
 void SevenSeg_Task(void)
 {
     static unsigned char position = 0;
-
     unsigned char digits[4];
 
-    digits[0] =
-        (displayValue / 1000) % 10;
 
-    digits[1] =
-        (displayValue / 100) % 10;
-
-    digits[2] =
-        (displayValue / 10) % 10;
-
-    digits[3] =
-        displayValue % 10;
+    digits[0] = (displayValue / 1000) % 10;
+    digits[1] = (displayValue / 100) % 10;
+    digits[2] = (displayValue / 10) % 10;
+    digits[3] = displayValue % 10;
 
     LATA &= 0xF0;
 
-    LATD =
-        seg_code[digits[position]];
+    LATD = seg_code[digits[position]];
 
     if(position == 2)
     {
         LATD |= 0x80;
     }
 
-    if(position == 0 &&
-       digits[0] == 0)
+    if(position == 0 && digits[0] == 0)
     {
         LATD = 0x00;
     }
@@ -9899,7 +9894,6 @@ void SevenSeg_Task(void)
     LATA = digit_select[position];
 
     position++;
-
     if(position >= 4)
     {
         position = 0;

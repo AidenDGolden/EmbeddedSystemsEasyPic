@@ -9809,7 +9809,11 @@ unsigned char __t3rd16on(void);
 # 10 "timer.c" 2
 
 # 1 "./timer.h" 1
-# 82 "./timer.h"
+
+
+
+
+
 extern volatile unsigned char tick1ms;
 
 void Timer_Init(void);

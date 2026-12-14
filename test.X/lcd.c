@@ -16,9 +16,9 @@
 
 static void LCD_Strobe(void)
 {
-    LATB |= LCD_E;
+    LATB |= LCD_E;       // Raise E so the LCD reads the data lines
     __delay_us(2);
-    LATB &= ~LCD_E;
+    LATB &= ~LCD_E;      // Lower E to finish the transfer
     __delay_us(2);
 }
 
@@ -53,12 +53,13 @@ void LCD_Char(char c)
 
 void LCD_Init(void)
 {
-    ANSELB = 0x00;
-    TRISB = 0x00;
-    LATB = 0x00;
+    ANSELB = 0x00;       // Port B digital
+    TRISB = 0x00;        // Port B all outputs
+    LATB = 0x00;         // Start with all lines low
 
-    __delay_ms(50);
+    __delay_ms(50);      // Wait for the LCD to power up
 
+    // Wake up sequence required by the LCD controller to enter 4 bit mode
     LCD_Nibble(0x03);
     __delay_ms(5);
 
@@ -68,14 +69,14 @@ void LCD_Init(void)
     LCD_Nibble(0x03);
     __delay_us(150);
 
-    LCD_Nibble(0x02);
+    LCD_Nibble(0x02);    // Switch to 4 bit mode
     __delay_us(150);
 
-    LCD_Cmd(0x28); /* 4-bit, 2 lines */
-    LCD_Cmd(0x0C); /* display on */
-    LCD_Cmd(0x06); /* cursor increment */
-    LCD_Cmd(0x01); /* clear */
-    __delay_ms(2);
+    LCD_Cmd(0x28);       // 4 bit, 2 lines
+    LCD_Cmd(0x0C);       // Display on, cursor off
+    LCD_Cmd(0x06);       // Cursor moves right after each character
+    LCD_Cmd(0x01);       // Clear the display
+    __delay_ms(2);       // Clear needs extra time
 }
 
 void LCD_Clear(void)
@@ -112,11 +113,11 @@ void LCD_Print(const char *text)
 void LCD_PrintTemperature(unsigned int temp10)
 {
     LCD_Print("Temp: ");
-    LCD_Char((char)((temp10 / 100) + '0'));
-    LCD_Char((char)(((temp10 / 10) % 10) + '0'));
+    LCD_Char((char)((temp10 / 100) + '0'));        // 245 / 100 = 2, tens digit
+    LCD_Char((char)(((temp10 / 10) % 10) + '0'));  // 245 / 10 = 24, % 10 = 4, units digit
     LCD_Char('.');
-    LCD_Char((char)((temp10 % 10) + '0'));
-    LCD_Char((char)223); /* degree symbol */
+    LCD_Char((char)((temp10 % 10) + '0'));         // 245 % 10 = 5, tenths digit
+    LCD_Char((char)223);                           // Degree symbol in the LCD character set
     LCD_Char('C');
     LCD_Print(" ");
 }

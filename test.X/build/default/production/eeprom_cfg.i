@@ -9811,12 +9811,19 @@ unsigned char __t3rd16on(void);
 
 
 # 1 "./eeprom_cfg.h" 1
-# 82 "./eeprom_cfg.h"
+
+
+
+
+
 void EEPROM_LoadSettings(void);
 void EEPROM_SaveSettings(void);
 # 14 "eeprom_cfg.c" 2
 # 1 "./i2c.h" 1
-# 82 "./i2c.h"
+
+
+
+
 void I2C_Init(void);
 void I2C_Start(void);
 void I2C_RepeatedStart(void);
@@ -9826,9 +9833,17 @@ unsigned char I2C_Read(unsigned char ack);
 unsigned char I2C_GetLastAck(void);
 # 15 "eeprom_cfg.c" 2
 # 1 "./settings.h" 1
-# 82 "./settings.h"
+
+
+
+
+
 # 1 "./system.h" 1
-# 82 "./system.h"
+
+
+
+
+
 typedef struct
 {
 
@@ -9862,7 +9877,7 @@ typedef struct
 } SYSTEM_SETTINGS;
 
 extern SYSTEM_SETTINGS settings;
-# 83 "./settings.h" 2
+# 7 "./settings.h" 2
 # 16 "eeprom_cfg.c" 2
 
 

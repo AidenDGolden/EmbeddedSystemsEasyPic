@@ -1,17 +1,17 @@
 Version 4.0 HI-TECH Software Intermediate Code
-"83 ./rtc.h
-[; ;./rtc.h: 83: {
+"6 ./rtc.h
+[; ;./rtc.h: 6: {
 [s S874 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 ]
 [n S874 . second minute hour weekday day month year ]
-"96
-[; ;./rtc.h: 96: RTC_TIME *RTC_GetTime(void);
+"19
+[; ;./rtc.h: 19: RTC_TIME *RTC_GetTime(void);
 [v _RTC_GetTime `(*S874 ~T0 @X0 0 ef ]
-"83 ./system.h
-[; ;./system.h: 83: {
+"7 ./system.h
+[; ;./system.h: 7: {
 [s S873 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 ]
 [n S873 . dayTemp nightTemp dayHour dayMinute nightHour nightMinute windowStartHour windowStartMinute windowEndHour windowEndMinute alarmHour alarmMinute alarmTone heatingEnabled alarmEnabled ]
-"114
-[; ;./system.h: 114: extern SYSTEM_SETTINGS settings;
+"38
+[; ;./system.h: 38: extern SYSTEM_SETTINGS settings;
 [v _settings `S873 ~T0 @X0 0 e ]
 "131 C:/Program Files/Microchip/MPLABX/v6.35/packs/Microchip/PIC18F-K_DFP/1.16.308/xc8\pic\include\proc/pic18f45k22.h
 [; ;C:/Program Files/Microchip/MPLABX/v6.35/packs/Microchip/PIC18F-K_DFP/1.16.308/xc8\pic\include\proc/pic18f45k22.h: 131: extern volatile unsigned char ANSELC __attribute__((address(0xF3A)));
@@ -888,236 +888,240 @@ Version 4.0 HI-TECH Software Intermediate Code
 "62
 [; ;heating.c: 62:     {
 {
-"64
-[; ;heating.c: 64:             (now >= start)
+"63
+[; ;heating.c: 63:         return (now >= start) && (now < end);
 [e ) -> -> && >= _now _start < _now _end `i `uc ]
 [e $UE 876  ]
-"67
-[; ;heating.c: 67:     }
+"64
+[; ;heating.c: 64:     }
 }
 [e :U 877 ]
-"72
-[; ;heating.c: 72:         (now >= start)
+"66
+[; ;heating.c: 66:     return (now >= start) || (now < end);
 [e ) -> -> || >= _now _start < _now _end `i `uc ]
 [e $UE 876  ]
-"75
-[; ;heating.c: 75: }
+"71
+[; ;heating.c: 71:         (now >= start)
+[e ) -> -> || >= _now _start < _now _end `i `uc ]
+[e $UE 876  ]
+"74
+[; ;heating.c: 74: }
 [e :UE 876 ]
 }
-"81
-[; ;heating.c: 81: unsigned char Heating_IsDayMode(void)
+"80
+[; ;heating.c: 80: unsigned char Heating_IsDayMode(void)
 [v _Heating_IsDayMode `(uc ~T0 @X0 1 ef ]
-"82
-[; ;heating.c: 82: {
+"81
+[; ;heating.c: 81: {
 {
 [e :U _Heating_IsDayMode ]
 [f ]
-"83
-[; ;heating.c: 83:     RTC_TIME *t;
+"82
+[; ;heating.c: 82:     RTC_TIME *t;
 [v _t `*S874 ~T0 @X0 1 a ]
-"85
-[; ;heating.c: 85:     unsigned int now;
+"84
+[; ;heating.c: 84:     unsigned int now;
 [v _now `ui ~T0 @X0 1 a ]
-"86
-[; ;heating.c: 86:     unsigned int dayStart;
+"85
+[; ;heating.c: 85:     unsigned int dayStart;
 [v _dayStart `ui ~T0 @X0 1 a ]
-"87
-[; ;heating.c: 87:     unsigned int nightStart;
+"86
+[; ;heating.c: 86:     unsigned int nightStart;
 [v _nightStart `ui ~T0 @X0 1 a ]
-"89
-[; ;heating.c: 89:     t = RTC_GetTime();
+"88
+[; ;heating.c: 88:     t = RTC_GetTime();
 [e = _t ( _RTC_GetTime ..  ]
-"91
-[; ;heating.c: 91:     now =
+"90
+[; ;heating.c: 90:     now =
 [e = _now ( _TimeToMinutes (2 , . *U _t 2 . *U _t 1 ]
-"96
-[; ;heating.c: 96:     dayStart =
+"95
+[; ;heating.c: 95:     dayStart =
 [e = _dayStart ( _TimeToMinutes (2 , . _settings 2 . _settings 3 ]
-"101
-[; ;heating.c: 101:     nightStart =
+"100
+[; ;heating.c: 100:     nightStart =
 [e = _nightStart ( _TimeToMinutes (2 , . _settings 4 . _settings 5 ]
-"106
-[; ;heating.c: 106:     if(dayStart < nightStart)
+"105
+[; ;heating.c: 105:     if(dayStart < nightStart)
 [e $ ! < _dayStart _nightStart 879  ]
-"107
-[; ;heating.c: 107:     {
+"106
+[; ;heating.c: 106:     {
 {
-"109
-[; ;heating.c: 109:             (now >= dayStart)
+"108
+[; ;heating.c: 108:             (now >= dayStart)
 [e ) -> -> && >= _now _dayStart < _now _nightStart `i `uc ]
 [e $UE 878  ]
-"112
-[; ;heating.c: 112:     }
+"111
+[; ;heating.c: 111:     }
 }
 [e :U 879 ]
-"115
-[; ;heating.c: 115:         (now >= dayStart)
+"114
+[; ;heating.c: 114:         (now >= dayStart)
 [e ) -> -> || >= _now _dayStart < _now _nightStart `i `uc ]
 [e $UE 878  ]
-"118
-[; ;heating.c: 118: }
+"117
+[; ;heating.c: 117: }
 [e :UE 878 ]
 }
-"124
-[; ;heating.c: 124: unsigned int Heating_GetTargetTemp10(void)
+"123
+[; ;heating.c: 123: unsigned int Heating_GetTargetTemp10(void)
 [v _Heating_GetTargetTemp10 `(ui ~T0 @X0 1 ef ]
-"125
-[; ;heating.c: 125: {
+"124
+[; ;heating.c: 124: {
 {
 [e :U _Heating_GetTargetTemp10 ]
 [f ]
-"126
-[; ;heating.c: 126:     if(dayMode)
+"125
+[; ;heating.c: 125:     if(dayMode)
 [e $ ! != -> _dayMode `i -> 0 `i 881  ]
-"127
-[; ;heating.c: 127:     {
+"126
+[; ;heating.c: 126:     {
 {
-"129
-[; ;heating.c: 129:             (unsigned int)
+"128
+[; ;heating.c: 128:             (unsigned int)
 [e ) * -> . _settings 0 `ui -> 10 `ui ]
 [e $UE 880  ]
-"131
-[; ;heating.c: 131:     }
+"130
+[; ;heating.c: 130:     }
 }
 [e :U 881 ]
-"134
-[; ;heating.c: 134:         (unsigned int)
+"133
+[; ;heating.c: 133:         (unsigned int)
 [e ) * -> . _settings 1 `ui -> 10 `ui ]
 [e $UE 880  ]
-"136
-[; ;heating.c: 136: }
+"135
+[; ;heating.c: 135: }
 [e :UE 880 ]
 }
-"140
-[; ;heating.c: 140: void Heating_Init(void)
+"139
+[; ;heating.c: 139: void Heating_Init(void)
 [v _Heating_Init `(v ~T0 @X0 1 ef ]
-"141
-[; ;heating.c: 141: {
+"140
+[; ;heating.c: 140: {
 {
 [e :U _Heating_Init ]
 [f ]
-"142
-[; ;heating.c: 142:     ANSELC = 0x00;
+"141
+[; ;heating.c: 141:     ANSELC = 0x00;
 [e = _ANSELC -> -> 0 `i `uc ]
-"144
-[; ;heating.c: 144:     TRISCbits.TRISC0 = 0;
+"143
+[; ;heating.c: 143:     TRISCbits.TRISC0 = 0;
 [e = . . _TRISCbits 0 0 -> -> 0 `i `uc ]
-"146
-[; ;heating.c: 146:     LATCbits.LATC0 = 0;
+"145
+[; ;heating.c: 145:     LATCbits.LATC0 = 0;
 [e = . . _LATCbits 0 0 -> -> 0 `i `uc ]
-"147
-[; ;heating.c: 147: }
+"146
+[; ;heating.c: 146: }
 [e :UE 882 ]
 }
-"151
-[; ;heating.c: 151: void Heating_Update(unsigned int currentTemp10)
+"150
+[; ;heating.c: 150: void Heating_Update(unsigned int currentTemp10)
 [v _Heating_Update `(v ~T0 @X0 1 ef1`ui ]
-"152
-[; ;heating.c: 152: {
+"151
+[; ;heating.c: 151: {
 {
 [e :U _Heating_Update ]
-"151
-[; ;heating.c: 151: void Heating_Update(unsigned int currentTemp10)
+"150
+[; ;heating.c: 150: void Heating_Update(unsigned int currentTemp10)
 [v _currentTemp10 `ui ~T0 @X0 1 r1 ]
-"152
-[; ;heating.c: 152: {
+"151
+[; ;heating.c: 151: {
 [f ]
-"153
-[; ;heating.c: 153:     dayMode =
+"152
+[; ;heating.c: 152:     dayMode =
 [e = _dayMode ( _Heating_IsDayMode ..  ]
-"156
-[; ;heating.c: 156:     withinWindow =
+"155
+[; ;heating.c: 155:     withinWindow =
 [e = _withinWindow ( _Heating_IsWithinWindow ..  ]
-"159
-[; ;heating.c: 159:     targetTemp10 =
+"158
+[; ;heating.c: 158:     targetTemp10 =
 [e = _targetTemp10 ( _Heating_GetTargetTemp10 ..  ]
-"162
-[; ;heating.c: 162:     if(!settings.heatingEnabled)
+"161
+[; ;heating.c: 161:     if(!settings.heatingEnabled)
 [e $ ! ! != -> . _settings 13 `i -> 0 `i 884  ]
-"163
-[; ;heating.c: 163:     {
+"162
+[; ;heating.c: 162:     {
 {
-"164
-[; ;heating.c: 164:         heatingOn = 0;
+"163
+[; ;heating.c: 163:         heatingOn = 0;
 [e = _heatingOn -> -> 0 `i `uc ]
-"165
-[; ;heating.c: 165:         LATCbits.LATC0 = 0;
+"164
+[; ;heating.c: 164:         LATCbits.LATC0 = 0;
 [e = . . _LATCbits 0 0 -> -> 0 `i `uc ]
-"166
-[; ;heating.c: 166:         return;
+"165
+[; ;heating.c: 165:         return;
 [e $UE 883  ]
-"167
-[; ;heating.c: 167:     }
+"166
+[; ;heating.c: 166:     }
 }
 [e :U 884 ]
-"169
-[; ;heating.c: 169:     if(!withinWindow)
+"168
+[; ;heating.c: 168:     if(!withinWindow)
 [e $ ! ! != -> _withinWindow `i -> 0 `i 885  ]
-"170
-[; ;heating.c: 170:     {
+"169
+[; ;heating.c: 169:     {
 {
-"171
-[; ;heating.c: 171:         heatingOn = 0;
+"170
+[; ;heating.c: 170:         heatingOn = 0;
 [e = _heatingOn -> -> 0 `i `uc ]
-"172
-[; ;heating.c: 172:         LATCbits.LATC0 = 0;
+"171
+[; ;heating.c: 171:         LATCbits.LATC0 = 0;
 [e = . . _LATCbits 0 0 -> -> 0 `i `uc ]
-"173
-[; ;heating.c: 173:         return;
+"172
+[; ;heating.c: 172:         return;
 [e $UE 883  ]
-"174
-[; ;heating.c: 174:     }
+"173
+[; ;heating.c: 173:     }
 }
 [e :U 885 ]
-"176
-[; ;heating.c: 176:     if(currentTemp10 < targetTemp10)
+"175
+[; ;heating.c: 175:     if(currentTemp10 < targetTemp10)
 [e $ ! < _currentTemp10 _targetTemp10 886  ]
-"177
-[; ;heating.c: 177:     {
+"176
+[; ;heating.c: 176:     {
 {
-"178
-[; ;heating.c: 178:         heatingOn = 1;
+"177
+[; ;heating.c: 177:         heatingOn = 1;
 [e = _heatingOn -> -> 1 `i `uc ]
-"179
-[; ;heating.c: 179:         LATCbits.LATC0 = 1;
+"178
+[; ;heating.c: 178:         LATCbits.LATC0 = 1;
 [e = . . _LATCbits 0 0 -> -> 1 `i `uc ]
-"180
-[; ;heating.c: 180:     }
+"179
+[; ;heating.c: 179:     }
 }
 [e $U 887  ]
-"181
-[; ;heating.c: 181:     else
+"180
+[; ;heating.c: 180:     else
 [e :U 886 ]
-"182
-[; ;heating.c: 182:     {
+"181
+[; ;heating.c: 181:     {
 {
-"183
-[; ;heating.c: 183:         heatingOn = 0;
+"182
+[; ;heating.c: 182:         heatingOn = 0;
 [e = _heatingOn -> -> 0 `i `uc ]
-"184
-[; ;heating.c: 184:         LATCbits.LATC0 = 0;
+"183
+[; ;heating.c: 183:         LATCbits.LATC0 = 0;
 [e = . . _LATCbits 0 0 -> -> 0 `i `uc ]
-"185
-[; ;heating.c: 185:     }
+"184
+[; ;heating.c: 184:     }
 }
 [e :U 887 ]
-"186
-[; ;heating.c: 186: }
+"185
+[; ;heating.c: 185: }
 [e :UE 883 ]
 }
-"190
-[; ;heating.c: 190: unsigned char Heating_IsOn(void)
+"189
+[; ;heating.c: 189: unsigned char Heating_IsOn(void)
 [v _Heating_IsOn `(uc ~T0 @X0 1 ef ]
-"191
-[; ;heating.c: 191: {
+"190
+[; ;heating.c: 190: {
 {
 [e :U _Heating_IsOn ]
 [f ]
-"192
-[; ;heating.c: 192:     return heatingOn;
+"191
+[; ;heating.c: 191:     return heatingOn;
 [e ) _heatingOn ]
 [e $UE 888  ]
-"193
-[; ;heating.c: 193: }
+"192
+[; ;heating.c: 192: }
 [e :UE 888 ]
 }

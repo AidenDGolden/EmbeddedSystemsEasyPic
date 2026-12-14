@@ -9823,19 +9823,31 @@ unsigned char __t3rd16on(void);
 #pragma config LVP = OFF
 
 # 1 "./lm35.h" 1
-# 82 "./lm35.h"
+
+
+
+
+
 void LM35_Init(void);
 unsigned int LM35_ReadRaw(void);
 unsigned int LM35_ReadCelsius10(void);
 # 26 "newmain.c" 2
 # 1 "./sevenseg.h" 1
-# 86 "./sevenseg.h"
+
+
+
+
+
 void SevenSeg_Init(void);
 void SevenSeg_SetValue(unsigned int value);
 void SevenSeg_Task(void);
 # 27 "newmain.c" 2
 # 1 "./lcd.h" 1
-# 33 "./lcd.h"
+
+
+
+
+
 void LCD_Init(void);
 void LCD_Clear(void);
 void LCD_Goto(unsigned char row, unsigned char col);
@@ -9844,7 +9856,10 @@ void LCD_Print(const char *text);
 void LCD_PrintTemperature(unsigned int temp10);
 # 28 "newmain.c" 2
 # 1 "./buttons.h" 1
-# 82 "./buttons.h"
+
+
+
+
 void Buttons_Init(void);
 void Buttons_Task(void);
 
@@ -9852,14 +9867,26 @@ unsigned char Button_ModePressed(void);
 unsigned char Button_AdjustPressed(void);
 # 29 "newmain.c" 2
 # 1 "./menu.h" 1
-# 82 "./menu.h"
+
+
+
+
+
 void Menu_Init(void);
 void Menu_Task(unsigned int temperature10);
 # 30 "newmain.c" 2
 # 1 "./settings.h" 1
-# 82 "./settings.h"
+
+
+
+
+
 # 1 "./system.h" 1
-# 82 "./system.h"
+
+
+
+
+
 typedef struct
 {
 
@@ -9893,10 +9920,14 @@ typedef struct
 } SYSTEM_SETTINGS;
 
 extern SYSTEM_SETTINGS settings;
-# 83 "./settings.h" 2
+# 7 "./settings.h" 2
 # 31 "newmain.c" 2
 # 1 "./heating.h" 1
-# 82 "./heating.h"
+
+
+
+
+
 void Heating_Init(void);
 
 void Heating_Update(unsigned int currentTemp10);
@@ -9910,7 +9941,10 @@ unsigned char Heating_IsWithinWindow(void);
 unsigned int Heating_GetTargetTemp10(void);
 # 32 "newmain.c" 2
 # 1 "./rtc.h" 1
-# 82 "./rtc.h"
+
+
+
+
 typedef struct
 {
     unsigned char second;
@@ -9932,12 +9966,20 @@ void RTC_SetDate(unsigned char day, unsigned char month, unsigned char year);
 unsigned char RTC_GetRawSeconds(void);
 # 33 "newmain.c" 2
 # 1 "./eeprom_cfg.h" 1
-# 82 "./eeprom_cfg.h"
+
+
+
+
+
 void EEPROM_LoadSettings(void);
 void EEPROM_SaveSettings(void);
 # 34 "newmain.c" 2
 # 1 "./buzzer.h" 1
-# 82 "./buzzer.h"
+
+
+
+
+
 void Buzzer_Init(void);
 
 void Buzzer_Start(unsigned char tone);
@@ -9951,7 +9993,11 @@ void Alarm_Check(void);
 unsigned char Buzzer_IsPlaying(void);
 # 35 "newmain.c" 2
 # 1 "./timer.h" 1
-# 82 "./timer.h"
+
+
+
+
+
 extern volatile unsigned char tick1ms;
 
 void Timer_Init(void);
@@ -9982,33 +10028,23 @@ void main(void)
             tick1ms = 0;
 
             Buttons_Task();
-
             SevenSeg_Task();
-
             Buzzer_Task();
         }
 
         RTC_Task();
-
         Alarm_Check();
 
         scans++;
-
         if(scans >= 25)
         {
             scans = 0;
 
-            temperature10 =
-                LM35_ReadCelsius10();
-
-            SevenSeg_SetValue(
-                temperature10);
-
-            Heating_Update(
-                temperature10);
+            temperature10 = LM35_ReadCelsius10();
+            SevenSeg_SetValue(temperature10);
+            Heating_Update(temperature10);
         }
 
-        Menu_Task(
-            temperature10);
+        Menu_Task(temperature10);
     }
 }

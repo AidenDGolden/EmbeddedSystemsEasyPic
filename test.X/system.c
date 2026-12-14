@@ -7,12 +7,6 @@
 
 #include "system.h"
 
-/* ======================================================================
- * PURPOSE
- *   Defines the global 'settings' structure with its default values
- *   (same content as settings.c). Used until the EEPROM overwrites them.
- * ====================================================================== */
-
 SYSTEM_SETTINGS settings =
 {
     /* Day Temperature */

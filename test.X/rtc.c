@@ -31,7 +31,7 @@ static unsigned char rtcReady = 0;
 /* Convert decimal (0-99) to Binary-Coded Decimal (BCD) */
 static unsigned char dec2bcd(unsigned char val)
 {
-    return (unsigned char)(((val / 10) << 4) | (val % 10));
+    return (unsigned char)(((val / 10) << 4) | (val % 10)); // 25 becomes 0x25
 }
 
 /* Convert Binary-Coded Decimal (BCD) to decimal (0-99) */
@@ -44,8 +44,8 @@ static unsigned char bcd2dec(unsigned char val)
 static void RTC_WriteRegister(unsigned char reg, unsigned char value)
 {
     I2C_Start();
-    I2C_Write(RTC_ADDR_W);
-    I2C_Write((unsigned char)(reg << 4));
+    I2C_Write(RTC_ADDR_W);                // Address the clock for writing
+    I2C_Write((unsigned char)(reg << 4)); // Register number goes in the upper nibble
     I2C_Write(value);
     I2C_Stop();
 }

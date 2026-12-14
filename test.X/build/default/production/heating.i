@@ -9809,7 +9809,11 @@ unsigned char __t3rd16on(void);
 # 10 "heating.c" 2
 
 # 1 "./heating.h" 1
-# 82 "./heating.h"
+
+
+
+
+
 void Heating_Init(void);
 
 void Heating_Update(unsigned int currentTemp10);
@@ -9823,9 +9827,17 @@ unsigned char Heating_IsWithinWindow(void);
 unsigned int Heating_GetTargetTemp10(void);
 # 12 "heating.c" 2
 # 1 "./settings.h" 1
-# 82 "./settings.h"
+
+
+
+
+
 # 1 "./system.h" 1
-# 82 "./system.h"
+
+
+
+
+
 typedef struct
 {
 
@@ -9859,10 +9871,13 @@ typedef struct
 } SYSTEM_SETTINGS;
 
 extern SYSTEM_SETTINGS settings;
-# 83 "./settings.h" 2
+# 7 "./settings.h" 2
 # 13 "heating.c" 2
 # 1 "./rtc.h" 1
-# 82 "./rtc.h"
+
+
+
+
 typedef struct
 {
     unsigned char second;
@@ -9932,11 +9947,10 @@ unsigned char Heating_IsWithinWindow(void)
 
     if(start < end)
     {
-        return
-            (now >= start)
-            &&
-            (now < end);
+        return (now >= start) && (now < end);
     }
+
+    return (now >= start) || (now < end);
 
 
 

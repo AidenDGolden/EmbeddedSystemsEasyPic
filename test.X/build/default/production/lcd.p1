@@ -916,194 +916,194 @@ Version 4.0 HI-TECH Software Intermediate Code
 "60
 [; ;lcd.c: 60:     _delay((unsigned long)((50)*(8000000UL/4000.0)));
 [e ( __delay (1 -> * -> -> 50 `i `d / -> -> 8000000 `ul `d .4000.0 `ul ]
-"62
-[; ;lcd.c: 62:     LCD_Nibble(0x03);
-[e ( _LCD_Nibble (1 -> -> 3 `i `uc ]
 "63
-[; ;lcd.c: 63:     _delay((unsigned long)((5)*(8000000UL/4000.0)));
+[; ;lcd.c: 63:     LCD_Nibble(0x03);
+[e ( _LCD_Nibble (1 -> -> 3 `i `uc ]
+"64
+[; ;lcd.c: 64:     _delay((unsigned long)((5)*(8000000UL/4000.0)));
 [e ( __delay (1 -> * -> -> 5 `i `d / -> -> 8000000 `ul `d .4000.0 `ul ]
-"65
-[; ;lcd.c: 65:     LCD_Nibble(0x03);
-[e ( _LCD_Nibble (1 -> -> 3 `i `uc ]
 "66
-[; ;lcd.c: 66:     _delay((unsigned long)((150)*(8000000UL/4000000.0)));
-[e ( __delay (1 -> * -> -> 150 `i `d / -> -> 8000000 `ul `d .4000000.0 `ul ]
-"68
-[; ;lcd.c: 68:     LCD_Nibble(0x03);
+[; ;lcd.c: 66:     LCD_Nibble(0x03);
 [e ( _LCD_Nibble (1 -> -> 3 `i `uc ]
+"67
+[; ;lcd.c: 67:     _delay((unsigned long)((150)*(8000000UL/4000000.0)));
+[e ( __delay (1 -> * -> -> 150 `i `d / -> -> 8000000 `ul `d .4000000.0 `ul ]
 "69
-[; ;lcd.c: 69:     _delay((unsigned long)((150)*(8000000UL/4000000.0)));
+[; ;lcd.c: 69:     LCD_Nibble(0x03);
+[e ( _LCD_Nibble (1 -> -> 3 `i `uc ]
+"70
+[; ;lcd.c: 70:     _delay((unsigned long)((150)*(8000000UL/4000000.0)));
 [e ( __delay (1 -> * -> -> 150 `i `d / -> -> 8000000 `ul `d .4000000.0 `ul ]
-"71
-[; ;lcd.c: 71:     LCD_Nibble(0x02);
-[e ( _LCD_Nibble (1 -> -> 2 `i `uc ]
 "72
-[; ;lcd.c: 72:     _delay((unsigned long)((150)*(8000000UL/4000000.0)));
+[; ;lcd.c: 72:     LCD_Nibble(0x02);
+[e ( _LCD_Nibble (1 -> -> 2 `i `uc ]
+"73
+[; ;lcd.c: 73:     _delay((unsigned long)((150)*(8000000UL/4000000.0)));
 [e ( __delay (1 -> * -> -> 150 `i `d / -> -> 8000000 `ul `d .4000000.0 `ul ]
-"74
-[; ;lcd.c: 74:     LCD_Cmd(0x28);
-[e ( _LCD_Cmd (1 -> -> 40 `i `uc ]
 "75
-[; ;lcd.c: 75:     LCD_Cmd(0x0C);
-[e ( _LCD_Cmd (1 -> -> 12 `i `uc ]
+[; ;lcd.c: 75:     LCD_Cmd(0x28);
+[e ( _LCD_Cmd (1 -> -> 40 `i `uc ]
 "76
-[; ;lcd.c: 76:     LCD_Cmd(0x06);
-[e ( _LCD_Cmd (1 -> -> 6 `i `uc ]
+[; ;lcd.c: 76:     LCD_Cmd(0x0C);
+[e ( _LCD_Cmd (1 -> -> 12 `i `uc ]
 "77
-[; ;lcd.c: 77:     LCD_Cmd(0x01);
-[e ( _LCD_Cmd (1 -> -> 1 `i `uc ]
+[; ;lcd.c: 77:     LCD_Cmd(0x06);
+[e ( _LCD_Cmd (1 -> -> 6 `i `uc ]
 "78
-[; ;lcd.c: 78:     _delay((unsigned long)((2)*(8000000UL/4000.0)));
-[e ( __delay (1 -> * -> -> 2 `i `d / -> -> 8000000 `ul `d .4000.0 `ul ]
+[; ;lcd.c: 78:     LCD_Cmd(0x01);
+[e ( _LCD_Cmd (1 -> -> 1 `i `uc ]
 "79
-[; ;lcd.c: 79: }
+[; ;lcd.c: 79:     _delay((unsigned long)((2)*(8000000UL/4000.0)));
+[e ( __delay (1 -> * -> -> 2 `i `d / -> -> 8000000 `ul `d .4000.0 `ul ]
+"80
+[; ;lcd.c: 80: }
 [e :UE 880 ]
 }
-"81
-[; ;lcd.c: 81: void LCD_Clear(void)
-[v _LCD_Clear `(v ~T0 @X0 1 ef ]
 "82
-[; ;lcd.c: 82: {
+[; ;lcd.c: 82: void LCD_Clear(void)
+[v _LCD_Clear `(v ~T0 @X0 1 ef ]
+"83
+[; ;lcd.c: 83: {
 {
 [e :U _LCD_Clear ]
 [f ]
-"83
-[; ;lcd.c: 83:     LCD_Cmd(0x01);
-[e ( _LCD_Cmd (1 -> -> 1 `i `uc ]
 "84
-[; ;lcd.c: 84:     _delay((unsigned long)((2)*(8000000UL/4000.0)));
-[e ( __delay (1 -> * -> -> 2 `i `d / -> -> 8000000 `ul `d .4000.0 `ul ]
+[; ;lcd.c: 84:     LCD_Cmd(0x01);
+[e ( _LCD_Cmd (1 -> -> 1 `i `uc ]
 "85
-[; ;lcd.c: 85: }
+[; ;lcd.c: 85:     _delay((unsigned long)((2)*(8000000UL/4000.0)));
+[e ( __delay (1 -> * -> -> 2 `i `d / -> -> 8000000 `ul `d .4000.0 `ul ]
+"86
+[; ;lcd.c: 86: }
 [e :UE 881 ]
 }
-"87
-[; ;lcd.c: 87: void LCD_Goto(unsigned char row, unsigned char col)
-[v _LCD_Goto `(v ~T0 @X0 1 ef2`uc`uc ]
 "88
-[; ;lcd.c: 88: {
+[; ;lcd.c: 88: void LCD_Goto(unsigned char row, unsigned char col)
+[v _LCD_Goto `(v ~T0 @X0 1 ef2`uc`uc ]
+"89
+[; ;lcd.c: 89: {
 {
 [e :U _LCD_Goto ]
-"87
-[; ;lcd.c: 87: void LCD_Goto(unsigned char row, unsigned char col)
+"88
+[; ;lcd.c: 88: void LCD_Goto(unsigned char row, unsigned char col)
 [v _row `uc ~T0 @X0 1 r1 ]
 [v _col `uc ~T0 @X0 1 r2 ]
-"88
-[; ;lcd.c: 88: {
-[f ]
 "89
-[; ;lcd.c: 89:     unsigned char base;
+[; ;lcd.c: 89: {
+[f ]
+"90
+[; ;lcd.c: 90:     unsigned char base;
 [v _base `uc ~T0 @X0 1 a ]
-"91
-[; ;lcd.c: 91:     if (row == 0)
-[e $ ! == -> _row `i -> 0 `i 883  ]
 "92
-[; ;lcd.c: 92:     {
-{
+[; ;lcd.c: 92:     if (row == 0)
+[e $ ! == -> _row `i -> 0 `i 883  ]
 "93
-[; ;lcd.c: 93:         base = 0x00;
-[e = _base -> -> 0 `i `uc ]
+[; ;lcd.c: 93:     {
+{
 "94
-[; ;lcd.c: 94:     }
+[; ;lcd.c: 94:         base = 0x00;
+[e = _base -> -> 0 `i `uc ]
+"95
+[; ;lcd.c: 95:     }
 }
 [e $U 884  ]
-"95
-[; ;lcd.c: 95:     else
-[e :U 883 ]
 "96
-[; ;lcd.c: 96:     {
-{
+[; ;lcd.c: 96:     else
+[e :U 883 ]
 "97
-[; ;lcd.c: 97:         base = 0x40;
-[e = _base -> -> 64 `i `uc ]
+[; ;lcd.c: 97:     {
+{
 "98
-[; ;lcd.c: 98:     }
+[; ;lcd.c: 98:         base = 0x40;
+[e = _base -> -> 64 `i `uc ]
+"99
+[; ;lcd.c: 99:     }
 }
 [e :U 884 ]
-"100
-[; ;lcd.c: 100:     LCD_Cmd(0x80 | (base + col));
-[e ( _LCD_Cmd (1 -> | -> 128 `i + -> _base `i -> _col `i `uc ]
 "101
-[; ;lcd.c: 101: }
+[; ;lcd.c: 101:     LCD_Cmd(0x80 | (base + col));
+[e ( _LCD_Cmd (1 -> | -> 128 `i + -> _base `i -> _col `i `uc ]
+"102
+[; ;lcd.c: 102: }
 [e :UE 882 ]
 }
-"103
-[; ;lcd.c: 103: void LCD_Print(const char *text)
-[v _LCD_Print `(v ~T0 @X0 1 ef1`*Cuc ]
 "104
-[; ;lcd.c: 104: {
+[; ;lcd.c: 104: void LCD_Print(const char *text)
+[v _LCD_Print `(v ~T0 @X0 1 ef1`*Cuc ]
+"105
+[; ;lcd.c: 105: {
 {
 [e :U _LCD_Print ]
-"103
-[; ;lcd.c: 103: void LCD_Print(const char *text)
-[v _text `*Cuc ~T0 @X0 1 r1 ]
 "104
-[; ;lcd.c: 104: {
-[f ]
+[; ;lcd.c: 104: void LCD_Print(const char *text)
+[v _text `*Cuc ~T0 @X0 1 r1 ]
 "105
-[; ;lcd.c: 105:     while (*text)
+[; ;lcd.c: 105: {
+[f ]
+"106
+[; ;lcd.c: 106:     while (*text)
 [e $U 886  ]
 [e :U 887 ]
-"106
-[; ;lcd.c: 106:     {
-{
 "107
-[; ;lcd.c: 107:         LCD_Char(*text);
-[e ( _LCD_Char (1 *U _text ]
+[; ;lcd.c: 107:     {
+{
 "108
-[; ;lcd.c: 108:         text++;
-[e ++ _text * -> -> 1 `i `x -> -> # *U _text `i `x ]
+[; ;lcd.c: 108:         LCD_Char(*text);
+[e ( _LCD_Char (1 *U _text ]
 "109
-[; ;lcd.c: 109:     }
+[; ;lcd.c: 109:         text++;
+[e ++ _text * -> -> 1 `i `x -> -> # *U _text `i `x ]
+"110
+[; ;lcd.c: 110:     }
 }
 [e :U 886 ]
-"105
-[; ;lcd.c: 105:     while (*text)
+"106
+[; ;lcd.c: 106:     while (*text)
 [e $ != -> *U _text `i -> 0 `i 887  ]
 [e :U 888 ]
-"110
-[; ;lcd.c: 110: }
+"111
+[; ;lcd.c: 111: }
 [e :UE 885 ]
 }
-"112
-[; ;lcd.c: 112: void LCD_PrintTemperature(unsigned int temp10)
-[v _LCD_PrintTemperature `(v ~T0 @X0 1 ef1`ui ]
 "113
-[; ;lcd.c: 113: {
+[; ;lcd.c: 113: void LCD_PrintTemperature(unsigned int temp10)
+[v _LCD_PrintTemperature `(v ~T0 @X0 1 ef1`ui ]
+"114
+[; ;lcd.c: 114: {
 {
 [e :U _LCD_PrintTemperature ]
-"112
-[; ;lcd.c: 112: void LCD_PrintTemperature(unsigned int temp10)
-[v _temp10 `ui ~T0 @X0 1 r1 ]
 "113
-[; ;lcd.c: 113: {
-[f ]
+[; ;lcd.c: 113: void LCD_PrintTemperature(unsigned int temp10)
+[v _temp10 `ui ~T0 @X0 1 r1 ]
 "114
-[; ;lcd.c: 114:     LCD_Print("Temp: ");
-[e ( _LCD_Print (1 :s 1C ]
+[; ;lcd.c: 114: {
+[f ]
 "115
-[; ;lcd.c: 115:     LCD_Char((char)((temp10 / 100) + '0'));
-[e ( _LCD_Char (1 -> + / _temp10 -> -> 100 `i `ui -> 48 `ui `uc ]
+[; ;lcd.c: 115:     LCD_Print("Temp: ");
+[e ( _LCD_Print (1 :s 1C ]
 "116
-[; ;lcd.c: 116:     LCD_Char((char)(((temp10 / 10) % 10) + '0'));
-[e ( _LCD_Char (1 -> + % / _temp10 -> -> 10 `i `ui -> -> 10 `i `ui -> 48 `ui `uc ]
+[; ;lcd.c: 116:     LCD_Char((char)((temp10 / 100) + '0'));
+[e ( _LCD_Char (1 -> + / _temp10 -> -> 100 `i `ui -> 48 `ui `uc ]
 "117
-[; ;lcd.c: 117:     LCD_Char('.');
-[e ( _LCD_Char (1 -> -> 46 `ui `uc ]
+[; ;lcd.c: 117:     LCD_Char((char)(((temp10 / 10) % 10) + '0'));
+[e ( _LCD_Char (1 -> + % / _temp10 -> -> 10 `i `ui -> -> 10 `i `ui -> 48 `ui `uc ]
 "118
-[; ;lcd.c: 118:     LCD_Char((char)((temp10 % 10) + '0'));
-[e ( _LCD_Char (1 -> + % _temp10 -> -> 10 `i `ui -> 48 `ui `uc ]
+[; ;lcd.c: 118:     LCD_Char('.');
+[e ( _LCD_Char (1 -> -> 46 `ui `uc ]
 "119
-[; ;lcd.c: 119:     LCD_Char((char)223);
-[e ( _LCD_Char (1 -> -> 223 `i `uc ]
+[; ;lcd.c: 119:     LCD_Char((char)((temp10 % 10) + '0'));
+[e ( _LCD_Char (1 -> + % _temp10 -> -> 10 `i `ui -> 48 `ui `uc ]
 "120
-[; ;lcd.c: 120:     LCD_Char('C');
-[e ( _LCD_Char (1 -> -> 67 `ui `uc ]
+[; ;lcd.c: 120:     LCD_Char((char)223);
+[e ( _LCD_Char (1 -> -> 223 `i `uc ]
 "121
-[; ;lcd.c: 121:     LCD_Print(" ");
-[e ( _LCD_Print (1 :s 2C ]
+[; ;lcd.c: 121:     LCD_Char('C');
+[e ( _LCD_Char (1 -> -> 67 `ui `uc ]
 "122
-[; ;lcd.c: 122: }
+[; ;lcd.c: 122:     LCD_Print(" ");
+[e ( _LCD_Print (1 :s 2C ]
+"123
+[; ;lcd.c: 123: }
 [e :UE 889 ]
 }
 [a 1C 84 101 109 112 58 32 0 ]

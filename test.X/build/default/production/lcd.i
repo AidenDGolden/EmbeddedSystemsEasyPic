@@ -9809,7 +9809,11 @@ unsigned char __t3rd16on(void);
 # 10 "lcd.c" 2
 
 # 1 "./lcd.h" 1
-# 33 "./lcd.h"
+
+
+
+
+
 void LCD_Init(void);
 void LCD_Clear(void);
 void LCD_Goto(unsigned char row, unsigned char col);
@@ -9866,6 +9870,7 @@ void LCD_Init(void)
     LATB = 0x00;
 
     _delay((unsigned long)((50)*(8000000UL/4000.0)));
+
 
     LCD_Nibble(0x03);
     _delay((unsigned long)((5)*(8000000UL/4000.0)));

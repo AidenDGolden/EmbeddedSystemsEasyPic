@@ -40,19 +40,19 @@ Version 4.0 HI-TECH Software Intermediate Code
 "7795
 [; ;C:/Program Files/Microchip/MPLABX/v6.35/packs/Microchip/PIC18F-K_DFP/1.16.308/xc8\pic\include\proc/pic18f45k22.h: 7795: extern volatile LATCbits_t LATCbits __attribute__((address(0xF8B)));
 [v _LATCbits `VS385 ~T0 @X0 0 e@3979 ]
-"83 ./rtc.h
-[; ;./rtc.h: 83: {
+"6 ./rtc.h
+[; ;./rtc.h: 6: {
 [s S873 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 ]
 [n S873 . second minute hour weekday day month year ]
-"96
-[; ;./rtc.h: 96: RTC_TIME *RTC_GetTime(void);
+"19
+[; ;./rtc.h: 19: RTC_TIME *RTC_GetTime(void);
 [v _RTC_GetTime `(*S873 ~T0 @X0 0 ef ]
-"83 ./system.h
-[; ;./system.h: 83: {
+"7 ./system.h
+[; ;./system.h: 7: {
 [s S874 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 ]
 [n S874 . dayTemp nightTemp dayHour dayMinute nightHour nightMinute windowStartHour windowStartMinute windowEndHour windowEndMinute alarmHour alarmMinute alarmTone heatingEnabled alarmEnabled ]
-"114
-[; ;./system.h: 114: extern SYSTEM_SETTINGS settings;
+"38
+[; ;./system.h: 38: extern SYSTEM_SETTINGS settings;
 [v _settings `S874 ~T0 @X0 0 e ]
 "38 C:/Program Files/Microchip/MPLABX/v6.35/packs/Microchip/PIC18F-K_DFP/1.16.308/xc8\pic\include\proc/pic18f45k22.h
 [; ;C:/Program Files/Microchip/MPLABX/v6.35/packs/Microchip/PIC18F-K_DFP/1.16.308/xc8\pic\include\proc/pic18f45k22.h: 38: __asm("ANSELA equ 0F38h");

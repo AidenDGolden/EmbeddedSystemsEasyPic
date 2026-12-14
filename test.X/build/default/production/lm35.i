@@ -9808,7 +9808,11 @@ unsigned char __t3rd16on(void);
 # 34 "C:\\Program Files\\Microchip\\xc8\\v4.00\\pic\\include/xc.h" 2 3
 # 10 "lm35.c" 2
 # 1 "./lm35.h" 1
-# 82 "./lm35.h"
+
+
+
+
+
 void LM35_Init(void);
 unsigned int LM35_ReadRaw(void);
 unsigned int LM35_ReadCelsius10(void);
@@ -9841,5 +9845,7 @@ unsigned int LM35_ReadCelsius10(void)
     unsigned int raw;
 
     raw = LM35_ReadRaw();
+
+
     return (unsigned int)(((unsigned long)raw * 5000UL) / 1024UL);
 }

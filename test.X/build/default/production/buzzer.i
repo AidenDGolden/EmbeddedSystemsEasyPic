@@ -9809,7 +9809,11 @@ unsigned char __t3rd16on(void);
 # 10 "buzzer.c" 2
 
 # 1 "./buzzer.h" 1
-# 82 "./buzzer.h"
+
+
+
+
+
 void Buzzer_Init(void);
 
 void Buzzer_Start(unsigned char tone);
@@ -9823,7 +9827,10 @@ void Alarm_Check(void);
 unsigned char Buzzer_IsPlaying(void);
 # 12 "buzzer.c" 2
 # 1 "./rtc.h" 1
-# 82 "./rtc.h"
+
+
+
+
 typedef struct
 {
     unsigned char second;
@@ -9845,9 +9852,17 @@ void RTC_SetDate(unsigned char day, unsigned char month, unsigned char year);
 unsigned char RTC_GetRawSeconds(void);
 # 13 "buzzer.c" 2
 # 1 "./settings.h" 1
-# 82 "./settings.h"
+
+
+
+
+
 # 1 "./system.h" 1
-# 82 "./system.h"
+
+
+
+
+
 typedef struct
 {
 
@@ -9881,7 +9896,7 @@ typedef struct
 } SYSTEM_SETTINGS;
 
 extern SYSTEM_SETTINGS settings;
-# 83 "./settings.h" 2
+# 7 "./settings.h" 2
 # 14 "buzzer.c" 2
 
 static unsigned char buzzerActive = 0;

@@ -9808,7 +9808,10 @@ unsigned char __t3rd16on(void);
 # 34 "C:\\Program Files\\Microchip\\xc8\\v4.00\\pic\\include/xc.h" 2 3
 # 10 "rtc.c" 2
 # 1 "./rtc.h" 1
-# 82 "./rtc.h"
+
+
+
+
 typedef struct
 {
     unsigned char second;
@@ -9830,7 +9833,10 @@ void RTC_SetDate(unsigned char day, unsigned char month, unsigned char year);
 unsigned char RTC_GetRawSeconds(void);
 # 11 "rtc.c" 2
 # 1 "./i2c.h" 1
-# 82 "./i2c.h"
+
+
+
+
 void I2C_Init(void);
 void I2C_Start(void);
 void I2C_RepeatedStart(void);

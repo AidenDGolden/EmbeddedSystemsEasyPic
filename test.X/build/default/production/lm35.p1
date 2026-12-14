@@ -920,11 +920,11 @@ Version 4.0 HI-TECH Software Intermediate Code
 "38
 [; ;lm35.c: 38:     raw = LM35_ReadRaw();
 [e = _raw ( _LM35_ReadRaw ..  ]
-"39
-[; ;lm35.c: 39:     return (unsigned int)(((unsigned long)raw * 5000UL) / 1024UL);
+"41
+[; ;lm35.c: 41:     return (unsigned int)(((unsigned long)raw * 5000UL) / 1024UL);
 [e ) -> / * -> _raw `ul -> 5000 `ul -> 1024 `ul `ui ]
 [e $UE 878  ]
-"40
-[; ;lm35.c: 40: }
+"42
+[; ;lm35.c: 42: }
 [e :UE 878 ]
 }

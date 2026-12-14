@@ -60,11 +60,10 @@ unsigned char Heating_IsWithinWindow(void)
 
     if(start < end)
     {
-        return
-            (now >= start)
-            &&
-            (now < end);
+        return (now >= start) && (now < end);    // Normal window within one day
     }
+
+    return (now >= start) || (now < end);        // Window crosses midnight
 
     /* Window crosses midnight */
 
@@ -159,26 +158,26 @@ void Heating_Update(unsigned int currentTemp10)
     targetTemp10 =
         Heating_GetTargetTemp10();
 
-    if(!settings.heatingEnabled)
+    if(!settings.heatingEnabled)       // Master switch from the menu
     {
         heatingOn = 0;
         LATCbits.LATC0 = 0;
         return;
     }
 
-    if(!withinWindow)
+    if(!withinWindow)                  // Outside the heating window
     {
         heatingOn = 0;
         LATCbits.LATC0 = 0;
         return;
     }
 
-    if(currentTemp10 < targetTemp10)
+    if(currentTemp10 < targetTemp10)   // Colder than the target: heat
     {
         heatingOn = 1;
         LATCbits.LATC0 = 1;
     }
-    else
+    else                               // Warm enough: stop heating
     {
         heatingOn = 0;
         LATCbits.LATC0 = 0;

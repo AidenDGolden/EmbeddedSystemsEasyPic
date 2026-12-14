@@ -9808,7 +9808,10 @@ unsigned char __t3rd16on(void);
 # 34 "C:\\Program Files\\Microchip\\xc8\\v4.00\\pic\\include/xc.h" 2 3
 # 10 "buttons.c" 2
 # 1 "./buttons.h" 1
-# 82 "./buttons.h"
+
+
+
+
 void Buttons_Init(void);
 void Buttons_Task(void);
 
@@ -9831,6 +9834,7 @@ void Buttons_Init(void)
     TRISAbits.TRISA4 = 1;
     TRISAbits.TRISA5 = 1;
 }
+
 
 void Buttons_Task(void)
 {
@@ -9881,6 +9885,7 @@ void Buttons_Task(void)
     }
 }
 
+
 unsigned char Button_ModePressed(void)
 {
     if (modeEvent)
@@ -9891,6 +9896,7 @@ unsigned char Button_ModePressed(void)
 
     return 0;
 }
+
 
 unsigned char Button_AdjustPressed(void)
 {

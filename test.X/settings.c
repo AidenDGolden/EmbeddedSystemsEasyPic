@@ -8,13 +8,6 @@
 
 #include "system.h"
 
-/* ======================================================================
- * PURPOSE
- *   Defines the one global 'settings' structure and gives every field
- *   its DEFAULT value. These defaults are used on first power-up or
- *   whenever the EEPROM has no valid signature (see eeprom_cfg.c).
- * ====================================================================== */
-
 SYSTEM_SETTINGS settings =
 {
     /* Day Temperature */

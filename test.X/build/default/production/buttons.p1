@@ -889,203 +889,203 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;buttons.c: 26: }
 [e :UE 873 ]
 }
-"28
-[; ;buttons.c: 28: void Buttons_Task(void)
-[v _Buttons_Task `(v ~T0 @X0 1 ef ]
 "29
-[; ;buttons.c: 29: {
+[; ;buttons.c: 29: void Buttons_Task(void)
+[v _Buttons_Task `(v ~T0 @X0 1 ef ]
+"30
+[; ;buttons.c: 30: {
 {
 [e :U _Buttons_Task ]
 [f ]
-"30
-[; ;buttons.c: 30:     unsigned char modeNow;
-[v _modeNow `uc ~T0 @X0 1 a ]
 "31
-[; ;buttons.c: 31:     unsigned char adjustNow;
+[; ;buttons.c: 31:     unsigned char modeNow;
+[v _modeNow `uc ~T0 @X0 1 a ]
+"32
+[; ;buttons.c: 32:     unsigned char adjustNow;
 [v _adjustNow `uc ~T0 @X0 1 a ]
-"33
-[; ;buttons.c: 33:     modeNow = PORTAbits.RA4;
-[e = _modeNow . . _PORTAbits 0 4 ]
 "34
-[; ;buttons.c: 34:     adjustNow = PORTAbits.RA5;
+[; ;buttons.c: 34:     modeNow = PORTAbits.RA4;
+[e = _modeNow . . _PORTAbits 0 4 ]
+"35
+[; ;buttons.c: 35:     adjustNow = PORTAbits.RA5;
 [e = _adjustNow . . _PORTAbits 0 5 ]
-"36
-[; ;buttons.c: 36:     if(modeNow == 0)
-[e $ ! == -> _modeNow `i -> 0 `i 875  ]
 "37
-[; ;buttons.c: 37:     {
-{
+[; ;buttons.c: 37:     if(modeNow == 0)
+[e $ ! == -> _modeNow `i -> 0 `i 875  ]
 "38
-[; ;buttons.c: 38:         if(modeCount < 20)
-[e $ ! < -> _modeCount `i -> 20 `i 876  ]
-"39
-[; ;buttons.c: 39:         {
+[; ;buttons.c: 38:     {
 {
+"39
+[; ;buttons.c: 39:         if(modeCount < 20)
+[e $ ! < -> _modeCount `i -> 20 `i 876  ]
 "40
-[; ;buttons.c: 40:             modeCount++;
-[e ++ _modeCount -> -> 1 `i `uc ]
+[; ;buttons.c: 40:         {
+{
 "41
-[; ;buttons.c: 41:         }
+[; ;buttons.c: 41:             modeCount++;
+[e ++ _modeCount -> -> 1 `i `uc ]
+"42
+[; ;buttons.c: 42:         }
 }
 [e :U 876 ]
-"43
-[; ;buttons.c: 43:         if(modeCount == 20 &&
+"44
+[; ;buttons.c: 44:         if(modeCount == 20 &&
 [e $ ! && == -> _modeCount `i -> 20 `i == -> _prevMode `i -> 1 `i 877  ]
-"45
-[; ;buttons.c: 45:         {
-{
 "46
-[; ;buttons.c: 46:             modeEvent = 1;
-[e = _modeEvent -> -> 1 `i `uc ]
+[; ;buttons.c: 46:         {
+{
 "47
-[; ;buttons.c: 47:             prevMode = 0;
-[e = _prevMode -> -> 0 `i `uc ]
+[; ;buttons.c: 47:             modeEvent = 1;
+[e = _modeEvent -> -> 1 `i `uc ]
 "48
-[; ;buttons.c: 48:         }
+[; ;buttons.c: 48:             prevMode = 0;
+[e = _prevMode -> -> 0 `i `uc ]
+"49
+[; ;buttons.c: 49:         }
 }
 [e :U 877 ]
-"49
-[; ;buttons.c: 49:     }
+"50
+[; ;buttons.c: 50:     }
 }
 [e $U 878  ]
-"50
-[; ;buttons.c: 50:     else
-[e :U 875 ]
 "51
-[; ;buttons.c: 51:     {
-{
+[; ;buttons.c: 51:     else
+[e :U 875 ]
 "52
-[; ;buttons.c: 52:         modeCount = 0;
-[e = _modeCount -> -> 0 `i `uc ]
+[; ;buttons.c: 52:     {
+{
 "53
-[; ;buttons.c: 53:         prevMode = 1;
-[e = _prevMode -> -> 1 `i `uc ]
+[; ;buttons.c: 53:         modeCount = 0;
+[e = _modeCount -> -> 0 `i `uc ]
 "54
-[; ;buttons.c: 54:     }
+[; ;buttons.c: 54:         prevMode = 1;
+[e = _prevMode -> -> 1 `i `uc ]
+"55
+[; ;buttons.c: 55:     }
 }
 [e :U 878 ]
-"56
-[; ;buttons.c: 56:     if(adjustNow == 0)
-[e $ ! == -> _adjustNow `i -> 0 `i 879  ]
 "57
-[; ;buttons.c: 57:     {
-{
+[; ;buttons.c: 57:     if(adjustNow == 0)
+[e $ ! == -> _adjustNow `i -> 0 `i 879  ]
 "58
-[; ;buttons.c: 58:         if(adjustCount < 20)
-[e $ ! < -> _adjustCount `i -> 20 `i 880  ]
-"59
-[; ;buttons.c: 59:         {
+[; ;buttons.c: 58:     {
 {
+"59
+[; ;buttons.c: 59:         if(adjustCount < 20)
+[e $ ! < -> _adjustCount `i -> 20 `i 880  ]
 "60
-[; ;buttons.c: 60:             adjustCount++;
-[e ++ _adjustCount -> -> 1 `i `uc ]
+[; ;buttons.c: 60:         {
+{
 "61
-[; ;buttons.c: 61:         }
+[; ;buttons.c: 61:             adjustCount++;
+[e ++ _adjustCount -> -> 1 `i `uc ]
+"62
+[; ;buttons.c: 62:         }
 }
 [e :U 880 ]
-"63
-[; ;buttons.c: 63:         if(adjustCount == 20 &&
+"64
+[; ;buttons.c: 64:         if(adjustCount == 20 &&
 [e $ ! && == -> _adjustCount `i -> 20 `i == -> _prevAdjust `i -> 1 `i 881  ]
-"65
-[; ;buttons.c: 65:         {
-{
 "66
-[; ;buttons.c: 66:             adjustEvent = 1;
-[e = _adjustEvent -> -> 1 `i `uc ]
+[; ;buttons.c: 66:         {
+{
 "67
-[; ;buttons.c: 67:             prevAdjust = 0;
-[e = _prevAdjust -> -> 0 `i `uc ]
+[; ;buttons.c: 67:             adjustEvent = 1;
+[e = _adjustEvent -> -> 1 `i `uc ]
 "68
-[; ;buttons.c: 68:         }
+[; ;buttons.c: 68:             prevAdjust = 0;
+[e = _prevAdjust -> -> 0 `i `uc ]
+"69
+[; ;buttons.c: 69:         }
 }
 [e :U 881 ]
-"69
-[; ;buttons.c: 69:     }
+"70
+[; ;buttons.c: 70:     }
 }
 [e $U 882  ]
-"70
-[; ;buttons.c: 70:     else
-[e :U 879 ]
 "71
-[; ;buttons.c: 71:     {
-{
+[; ;buttons.c: 71:     else
+[e :U 879 ]
 "72
-[; ;buttons.c: 72:         adjustCount = 0;
-[e = _adjustCount -> -> 0 `i `uc ]
+[; ;buttons.c: 72:     {
+{
 "73
-[; ;buttons.c: 73:         prevAdjust = 1;
-[e = _prevAdjust -> -> 1 `i `uc ]
+[; ;buttons.c: 73:         adjustCount = 0;
+[e = _adjustCount -> -> 0 `i `uc ]
 "74
-[; ;buttons.c: 74:     }
+[; ;buttons.c: 74:         prevAdjust = 1;
+[e = _prevAdjust -> -> 1 `i `uc ]
+"75
+[; ;buttons.c: 75:     }
 }
 [e :U 882 ]
-"75
-[; ;buttons.c: 75: }
+"76
+[; ;buttons.c: 76: }
 [e :UE 874 ]
 }
-"77
-[; ;buttons.c: 77: unsigned char Button_ModePressed(void)
+"79
+[; ;buttons.c: 79: unsigned char Button_ModePressed(void)
 [v _Button_ModePressed `(uc ~T0 @X0 1 ef ]
-"78
-[; ;buttons.c: 78: {
+"80
+[; ;buttons.c: 80: {
 {
 [e :U _Button_ModePressed ]
 [f ]
-"79
-[; ;buttons.c: 79:     if (modeEvent)
-[e $ ! != -> _modeEvent `i -> 0 `i 884  ]
-"80
-[; ;buttons.c: 80:     {
-{
 "81
-[; ;buttons.c: 81:         modeEvent = 0;
-[e = _modeEvent -> -> 0 `i `uc ]
+[; ;buttons.c: 81:     if (modeEvent)
+[e $ ! != -> _modeEvent `i -> 0 `i 884  ]
 "82
-[; ;buttons.c: 82:         return 1;
+[; ;buttons.c: 82:     {
+{
+"83
+[; ;buttons.c: 83:         modeEvent = 0;
+[e = _modeEvent -> -> 0 `i `uc ]
+"84
+[; ;buttons.c: 84:         return 1;
 [e ) -> -> 1 `i `uc ]
 [e $UE 883  ]
-"83
-[; ;buttons.c: 83:     }
+"85
+[; ;buttons.c: 85:     }
 }
 [e :U 884 ]
-"85
-[; ;buttons.c: 85:     return 0;
+"87
+[; ;buttons.c: 87:     return 0;
 [e ) -> -> 0 `i `uc ]
 [e $UE 883  ]
-"86
-[; ;buttons.c: 86: }
+"88
+[; ;buttons.c: 88: }
 [e :UE 883 ]
 }
-"88
-[; ;buttons.c: 88: unsigned char Button_AdjustPressed(void)
+"91
+[; ;buttons.c: 91: unsigned char Button_AdjustPressed(void)
 [v _Button_AdjustPressed `(uc ~T0 @X0 1 ef ]
-"89
-[; ;buttons.c: 89: {
+"92
+[; ;buttons.c: 92: {
 {
 [e :U _Button_AdjustPressed ]
 [f ]
-"90
-[; ;buttons.c: 90:     if (adjustEvent)
-[e $ ! != -> _adjustEvent `i -> 0 `i 886  ]
-"91
-[; ;buttons.c: 91:     {
-{
-"92
-[; ;buttons.c: 92:         adjustEvent = 0;
-[e = _adjustEvent -> -> 0 `i `uc ]
 "93
-[; ;buttons.c: 93:         return 1;
+[; ;buttons.c: 93:     if (adjustEvent)
+[e $ ! != -> _adjustEvent `i -> 0 `i 886  ]
+"94
+[; ;buttons.c: 94:     {
+{
+"95
+[; ;buttons.c: 95:         adjustEvent = 0;
+[e = _adjustEvent -> -> 0 `i `uc ]
+"96
+[; ;buttons.c: 96:         return 1;
 [e ) -> -> 1 `i `uc ]
 [e $UE 885  ]
-"94
-[; ;buttons.c: 94:     }
+"97
+[; ;buttons.c: 97:     }
 }
 [e :U 886 ]
-"96
-[; ;buttons.c: 96:     return 0;
+"99
+[; ;buttons.c: 99:     return 0;
 [e ) -> -> 0 `i `uc ]
 [e $UE 885  ]
-"97
-[; ;buttons.c: 97: }
+"100
+[; ;buttons.c: 100: }
 [e :UE 885 ]
 }

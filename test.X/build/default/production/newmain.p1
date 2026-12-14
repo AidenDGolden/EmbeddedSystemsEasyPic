@@ -1,64 +1,64 @@
 Version 4.0 HI-TECH Software Intermediate Code
 [p mainexit ]
-"82 ./lm35.h
-[; ;./lm35.h: 82: void LM35_Init(void);
+"6 ./lm35.h
+[; ;./lm35.h: 6: void LM35_Init(void);
 [v _LM35_Init `(v ~T0 @X0 0 ef ]
-"86 ./sevenseg.h
-[; ;./sevenseg.h: 86: void SevenSeg_Init(void);
+"6 ./sevenseg.h
+[; ;./sevenseg.h: 6: void SevenSeg_Init(void);
 [v _SevenSeg_Init `(v ~T0 @X0 0 ef ]
-"33 ./lcd.h
-[; ;./lcd.h: 33: void LCD_Init(void);
+"6 ./lcd.h
+[; ;./lcd.h: 6: void LCD_Init(void);
 [v _LCD_Init `(v ~T0 @X0 0 ef ]
-"82 ./buttons.h
-[; ;./buttons.h: 82: void Buttons_Init(void);
+"5 ./buttons.h
+[; ;./buttons.h: 5: void Buttons_Init(void);
 [v _Buttons_Init `(v ~T0 @X0 0 ef ]
-"82 ./heating.h
-[; ;./heating.h: 82: void Heating_Init(void);
+"6 ./heating.h
+[; ;./heating.h: 6: void Heating_Init(void);
 [v _Heating_Init `(v ~T0 @X0 0 ef ]
-"93 ./rtc.h
-[; ;./rtc.h: 93: void RTC_Init(void);
+"16 ./rtc.h
+[; ;./rtc.h: 16: void RTC_Init(void);
 [v _RTC_Init `(v ~T0 @X0 0 ef ]
-"82 ./eeprom_cfg.h
-[; ;./eeprom_cfg.h: 82: void EEPROM_LoadSettings(void);
+"6 ./eeprom_cfg.h
+[; ;./eeprom_cfg.h: 6: void EEPROM_LoadSettings(void);
 [v _EEPROM_LoadSettings `(v ~T0 @X0 0 ef ]
-"82 ./buzzer.h
-[; ;./buzzer.h: 82: void Buzzer_Init(void);
+"6 ./buzzer.h
+[; ;./buzzer.h: 6: void Buzzer_Init(void);
 [v _Buzzer_Init `(v ~T0 @X0 0 ef ]
-"84 ./timer.h
-[; ;./timer.h: 84: void Timer_Init(void);
+"8 ./timer.h
+[; ;./timer.h: 8: void Timer_Init(void);
 [v _Timer_Init `(v ~T0 @X0 0 ef ]
-"82 ./menu.h
-[; ;./menu.h: 82: void Menu_Init(void);
+"6 ./menu.h
+[; ;./menu.h: 6: void Menu_Init(void);
 [v _Menu_Init `(v ~T0 @X0 0 ef ]
-"82 ./timer.h
-[; ;./timer.h: 82: extern volatile unsigned char tick1ms;
+"6 ./timer.h
+[; ;./timer.h: 6: extern volatile unsigned char tick1ms;
 [v _tick1ms `Vuc ~T0 @X0 0 e ]
-"83 ./buttons.h
-[; ;./buttons.h: 83: void Buttons_Task(void);
+"6 ./buttons.h
+[; ;./buttons.h: 6: void Buttons_Task(void);
 [v _Buttons_Task `(v ~T0 @X0 0 ef ]
-"88 ./sevenseg.h
-[; ;./sevenseg.h: 88: void SevenSeg_Task(void);
+"8 ./sevenseg.h
+[; ;./sevenseg.h: 8: void SevenSeg_Task(void);
 [v _SevenSeg_Task `(v ~T0 @X0 0 ef ]
-"88 ./buzzer.h
-[; ;./buzzer.h: 88: void Buzzer_Task(void);
+"12 ./buzzer.h
+[; ;./buzzer.h: 12: void Buzzer_Task(void);
 [v _Buzzer_Task `(v ~T0 @X0 0 ef ]
-"94 ./rtc.h
-[; ;./rtc.h: 94: void RTC_Task(void);
+"17 ./rtc.h
+[; ;./rtc.h: 17: void RTC_Task(void);
 [v _RTC_Task `(v ~T0 @X0 0 ef ]
-"90 ./buzzer.h
-[; ;./buzzer.h: 90: void Alarm_Check(void);
+"14 ./buzzer.h
+[; ;./buzzer.h: 14: void Alarm_Check(void);
 [v _Alarm_Check `(v ~T0 @X0 0 ef ]
-"84 ./lm35.h
-[; ;./lm35.h: 84: unsigned int LM35_ReadCelsius10(void);
+"8 ./lm35.h
+[; ;./lm35.h: 8: unsigned int LM35_ReadCelsius10(void);
 [v _LM35_ReadCelsius10 `(ui ~T0 @X0 0 ef ]
-"87 ./sevenseg.h
-[; ;./sevenseg.h: 87: void SevenSeg_SetValue(unsigned int value);
+"7 ./sevenseg.h
+[; ;./sevenseg.h: 7: void SevenSeg_SetValue(unsigned int value);
 [v _SevenSeg_SetValue `(v ~T0 @X0 0 ef1`ui ]
-"84 ./heating.h
-[; ;./heating.h: 84: void Heating_Update(unsigned int currentTemp10);
+"8 ./heating.h
+[; ;./heating.h: 8: void Heating_Update(unsigned int currentTemp10);
 [v _Heating_Update `(v ~T0 @X0 0 ef1`ui ]
-"83 ./menu.h
-[; ;./menu.h: 83: void Menu_Task(unsigned int temperature10);
+"7 ./menu.h
+[; ;./menu.h: 7: void Menu_Task(unsigned int temperature10);
 [v _Menu_Task `(v ~T0 @X0 0 ef1`ui ]
 "38 C:/Program Files/Microchip/MPLABX/v6.35/packs/Microchip/PIC18F-K_DFP/1.16.308/xc8\pic\include\proc/pic18f45k22.h
 [; ;C:/Program Files/Microchip/MPLABX/v6.35/packs/Microchip/PIC18F-K_DFP/1.16.308/xc8\pic\include\proc/pic18f45k22.h: 38: __asm("ANSELA equ 0F38h");
@@ -905,59 +905,59 @@ Version 4.0 HI-TECH Software Intermediate Code
 "61
 [; ;newmain.c: 61:             Buttons_Task();
 [e ( _Buttons_Task ..  ]
-"63
-[; ;newmain.c: 63:             SevenSeg_Task();
+"62
+[; ;newmain.c: 62:             SevenSeg_Task();
 [e ( _SevenSeg_Task ..  ]
-"65
-[; ;newmain.c: 65:             Buzzer_Task();
+"63
+[; ;newmain.c: 63:             Buzzer_Task();
 [e ( _Buzzer_Task ..  ]
-"66
-[; ;newmain.c: 66:         }
+"64
+[; ;newmain.c: 64:         }
 }
 [e :U 879 ]
-"68
-[; ;newmain.c: 68:         RTC_Task();
+"66
+[; ;newmain.c: 66:         RTC_Task();
 [e ( _RTC_Task ..  ]
-"70
-[; ;newmain.c: 70:         Alarm_Check();
+"67
+[; ;newmain.c: 67:         Alarm_Check();
 [e ( _Alarm_Check ..  ]
-"72
-[; ;newmain.c: 72:         scans++;
+"69
+[; ;newmain.c: 69:         scans++;
 [e ++ _scans -> -> 1 `i `uc ]
-"74
-[; ;newmain.c: 74:         if(scans >= 25)
+"70
+[; ;newmain.c: 70:         if(scans >= 25)
 [e $ ! >= -> _scans `i -> 25 `i 880  ]
-"75
-[; ;newmain.c: 75:         {
+"71
+[; ;newmain.c: 71:         {
 {
-"76
-[; ;newmain.c: 76:             scans = 0;
+"72
+[; ;newmain.c: 72:             scans = 0;
 [e = _scans -> -> 0 `i `uc ]
-"78
-[; ;newmain.c: 78:             temperature10 =
+"74
+[; ;newmain.c: 74:             temperature10 = LM35_ReadCelsius10();
 [e = _temperature10 ( _LM35_ReadCelsius10 ..  ]
-"81
-[; ;newmain.c: 81:             SevenSeg_SetValue(
+"75
+[; ;newmain.c: 75:             SevenSeg_SetValue(temperature10);
 [e ( _SevenSeg_SetValue (1 _temperature10 ]
-"84
-[; ;newmain.c: 84:             Heating_Update(
+"76
+[; ;newmain.c: 76:             Heating_Update(temperature10);
 [e ( _Heating_Update (1 _temperature10 ]
-"86
-[; ;newmain.c: 86:         }
+"77
+[; ;newmain.c: 77:         }
 }
 [e :U 880 ]
-"88
-[; ;newmain.c: 88:         Menu_Task(
+"79
+[; ;newmain.c: 79:         Menu_Task(temperature10);
 [e ( _Menu_Task (1 _temperature10 ]
-"90
-[; ;newmain.c: 90:     }
+"80
+[; ;newmain.c: 80:     }
 }
 [e :U 876 ]
 "55
 [; ;newmain.c: 55:     while(1)
 [e $U 877  ]
 [e :U 878 ]
-"91
-[; ;newmain.c: 91: }
+"81
+[; ;newmain.c: 81: }
 [e :UE 875 ]
 }

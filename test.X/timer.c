@@ -10,18 +10,18 @@
 
 #include "timer.h"
 
-volatile unsigned char tick1ms = 0;
+volatile unsigned char tick1ms = 0;       // volatile because the ISR changes it
 
 void __interrupt() timer_isr(void)
 {
-    if(INTCONbits.TMR0IF)
+    if(INTCONbits.TMR0IF)                 // Did Timer 0 overflow?
     {
-        INTCONbits.TMR0IF = 0;
+        INTCONbits.TMR0IF = 0;            // Clear the interrupt flag
 
-        TMR0H = 0xFE;
+        TMR0H = 0xFE;                     // Reload so the next overflow is 500 counts away
         TMR0L = 0x0C;
 
-        tick1ms = 1;
+        tick1ms = 1;                      // Tell the main loop a tick has happened
     }
 }
 

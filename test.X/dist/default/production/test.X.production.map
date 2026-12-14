@@ -6,10 +6,10 @@ Linker command line:
   --edf=C:\Program Files\Microchip\xc8\v4.00\pic\dat\20260614213421_en.msgs \
   -cn -h+dist/default/production\test.X.production.sym \
   --cmf=dist/default/production\test.X.production.cmf -z -Q18F45K22 \
-  -oC:\Users\767208\AppData\Local\Temp\xcAse1o.0\driver_tmp_3.o \
+  -oC:\Users\767208\AppData\Local\Temp\xcAs6u0.0\driver_tmp_3.o \
   --defsym=__MPLAB_BUILD=1 --fixupoverflow=error \
   -Mdist/default/production/test.X.production.map \
-  --md=C:\Users\767208\AppData\Local\Temp\xcAse1o.0\driver_tmp_0.dat -E1 \
+  --md=C:\Users\767208\AppData\Local\Temp\xcAs6u0.0\driver_tmp_0.dat -E1 \
   -ver=XC8 Compiler -ACODE=00h-07FFFh -ACONST=00h-07FFFh \
   -ASMALLCONST=0600h-06FFhx122 -AMEDIUMCONST=0600h-07FFFh -ACOMRAM=01h-05Fh \
   -AABS1=00h-05FFh -ABIGRAM=01h-05FFh -ARAM=060h-0FFh,0100h-01FFhx5 \
@@ -25,7 +25,7 @@ Linker command line:
   -pfarbss=FARRAM,fardata=FARRAM,nvFARRAM=FARRAM \
   -pintsave_regs=BIGRAM,bigbss=BIGRAM,bigdata=BIGRAM -pbss=RAM \
   -pidata=CODE,irdata=CODE,ibigdata=CODE,ifardata=CODE -prparam=COMRAM \
-  C:\Users\767208\AppData\Local\Temp\xcAse1o.0\driver_tmp_7.o \
+  C:\Users\767208\AppData\Local\Temp\xcAs6u0.0\driver_tmp_7.o \
   dist/default/production\test.X.production.o 
 
 Object code version is 3.11
@@ -35,7 +35,7 @@ Machine type is 18F45K22
 
 
                 Name                               Link     Load   Length Selector   Space Scale
-C:\Users\767208\AppData\Local\Temp\xcAse1o.0\driver_tmp_7.o
+C:\Users\767208\AppData\Local\Temp\xcAs6u0.0\driver_tmp_7.o
                 config                           300000   300000        8        0       4
                 init                                 2A       2A        4        4       0
                 reset_vec                             0        0        4        0       0
@@ -368,8 +368,8 @@ _EEPROM_WriteByte                text26       001EAC
 _Heating_GetTargetTemp10         text44       001EDA
 _Heating_Init                    text45       0021A0
 _Heating_IsDayMode               text42       0012C6
-_Heating_IsDayMode$875           cstackCOMRAM 000005
-_Heating_IsDayMode$876           cstackCOMRAM 000006
+_Heating_IsDayMode$876           cstackCOMRAM 000005
+_Heating_IsDayMode$877           cstackCOMRAM 000006
 _Heating_IsOn                    text24       0021C8
 _Heating_IsWithinWindow          text41       0011F2
 _Heating_IsWithinWindow$861      cstackCOMRAM 000005
@@ -403,8 +403,8 @@ _LM35_ReadCelsius10              text31       001D5E
 _LM35_ReadRaw                    text33       001FF0
 _Menu_Init                       text29       0021BE
 _Menu_Task                       text11       00002E
-_Menu_Task$2533                  cstackCOMRAM 000019
-_Menu_Task$2534                  cstackCOMRAM 00001A
+_Menu_Task$2534                  cstackCOMRAM 000019
+_Menu_Task$2535                  cstackCOMRAM 00001A
 _OSCCONbits                      (abs)        000FD3
 _PORTAbits                       (abs)        000F80
 _PORTCbits                       (abs)        000F82

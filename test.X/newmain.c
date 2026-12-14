@@ -54,38 +54,28 @@ void main(void)
 
     while(1)
     {
-        if(tick1ms)
+        if(tick1ms)                 // Set by the timer interrupt
         {
-            tick1ms = 0;
+            tick1ms = 0;            // Clear it so we only run once per tick
 
-            Buttons_Task();
-
-            SevenSeg_Task();
-
-            Buzzer_Task();
+            Buttons_Task();         // Debounce the two buttons
+            SevenSeg_Task();        // Light the next digit of the display
+            Buzzer_Task();          // Toggle the buzzer pin if sounding
         }
 
-        RTC_Task();
-
-        Alarm_Check();
+        RTC_Task();                 // Reads the clock (internally only every 25th call)
+        Alarm_Check();              // Starts the buzzer when the alarm time is reached
 
         scans++;
-
-        if(scans >= 25)
+        if(scans >= 25)             // Every 25th pass of the loop
         {
             scans = 0;
 
-            temperature10 =
-                LM35_ReadCelsius10();
-
-            SevenSeg_SetValue(
-                temperature10);
-
-            Heating_Update(
-                temperature10);
+            temperature10 = LM35_ReadCelsius10();    // Read the temperature (tenths of a degree)
+            SevenSeg_SetValue(temperature10);        // Update the seven segment display
+            Heating_Update(temperature10);           // Decide whether the heater is on
         }
 
-        Menu_Task(
-            temperature10);
+        Menu_Task(temperature10);   // Draw the current LCD screen and handle button presses
     }
 }
