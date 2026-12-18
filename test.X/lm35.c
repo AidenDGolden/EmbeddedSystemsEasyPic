@@ -5,6 +5,12 @@
  * Created on 23 November 2026, 14:59
  */
 
+/*
+ * lm35.c
+ * Reads the LM35 temperature sensor through ADC channel AN6.
+ * Converts the 10-bit ADC result into temperature measured
+ * in tenths of a degree Celsius.
+ */
 
 #include <xc.h>
 #include "lm35.h"
