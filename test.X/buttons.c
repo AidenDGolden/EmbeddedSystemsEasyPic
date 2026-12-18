@@ -5,6 +5,12 @@
  * Created on 25 November 2026, 14:47
  */
 
+/*
+ * buttons.c
+ * Reads the MODE and ADJUST buttons on RA4 and RA5.
+ * Debounces each input and generates one event per press,
+ * preventing repeated menu actions while a button is held.
+ */
 
 #include <xc.h>
 #include "buttons.h"
