@@ -5,6 +5,12 @@
  * Created on 01 December 2026, 17:22
  */
 
+/*
+ * eeprom_cfg.c
+ * Saves and restores heating and alarm settings using
+ * the external I2C EEPROM. A signature byte is used
+ * to identify previously stored settings.
+ */
 
 #include <xc.h>
 
