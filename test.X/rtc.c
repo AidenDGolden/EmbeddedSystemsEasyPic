@@ -6,6 +6,13 @@
  */
 
 
+/*
+ * rtc.c
+ * Communicates with the BU9873 real-time clock over I2C.
+ * Handles RTC initialization, time/date reading and editing,
+ * BCD conversion and the local time structure.
+ */
+
 #include <xc.h>
 #include "rtc.h"
 #include "i2c.h"
@@ -15,16 +22,17 @@
 #define RTC_ADDR_R 0x65
 
 /* BU9873 Register Map (shifted into upper nibble by << 4 during I2C transfer) */
-#define BU9873_REG_SEC   0x00
-#define BU9873_REG_MIN   0x01
-#define BU9873_REG_HOUR  0x02
-#define BU9873_REG_WEEK  0x03
-#define BU9873_REG_DAY   0x04
+#define BU9873_REG_SEC 0x00
+#define BU9873_REG_MIN 0x01
+#define BU9873_REG_HOUR 0x02
+#define BU9873_REG_WEEK 0x03
+#define BU9873_REG_DAY 0x04
 #define BU9873_REG_MONTH 0x05
-#define BU9873_REG_YEAR  0x06
+#define BU9873_REG_YEAR 0x06
 #define BU9873_REG_CTRL1 0x0E
 #define BU9873_REG_CTRL2 0x0F
 
+// Local copy of RTC time and flag indicating successful initialization
 static RTC_TIME rtc;
 static unsigned char rtcReady = 0;
 
@@ -44,7 +52,7 @@ static unsigned char bcd2dec(unsigned char val)
 static void RTC_WriteRegister(unsigned char reg, unsigned char value)
 {
     I2C_Start();
-    I2C_Write(RTC_ADDR_W);                // Address the clock for writing
+    I2C_Write(RTC_ADDR_W); // Address the clock for writing
     I2C_Write((unsigned char)(reg << 4)); // Register number goes in the upper nibble
     I2C_Write(value);
     I2C_Stop();
@@ -58,9 +66,9 @@ static unsigned char RTC_ReadRegister(unsigned char reg)
     I2C_Start();
     I2C_Write(RTC_ADDR_W);
     I2C_Write((unsigned char)(reg << 4));
-    I2C_RepeatedStart();
+    I2C_RepeatedStart(); // Switch from writing register address to reading
     I2C_Write(RTC_ADDR_R);
-    value = I2C_Read(0);
+    value = I2C_Read(0); // Read final byte with NACK
     I2C_Stop();
 
     return value;
@@ -70,14 +78,16 @@ void RTC_Init(void)
 {
     unsigned char ctrl1, ctrl2, raw_hr;
 
-    I2C_Init();
+    I2C_Init(); // Configure the shared I2C bus
 
+    // Check that both I2C lines are HIGH before communication
     if (PORTCbits.RC3 == 0 || PORTCbits.RC4 == 0)
     {
         rtcReady = 0;
         return;
     }
 
+    // Check whether the RTC acknowledges its I2C address
     I2C_Start();
     I2C_Write(RTC_ADDR_W);
     if (I2C_GetLastAck() != 0)
@@ -90,6 +100,7 @@ void RTC_Init(void)
 
     rtcReady = 1;
 
+    // Read RTC control registers to check its operating state
     ctrl1 = RTC_ReadRegister(BU9873_REG_CTRL1);
     ctrl2 = RTC_ReadRegister(BU9873_REG_CTRL2);
 
@@ -98,6 +109,8 @@ void RTC_Init(void)
     {
         RTC_WriteRegister(BU9873_REG_CTRL1, 0x20); /* Enable 24-hour mode */
         RTC_WriteRegister(BU9873_REG_CTRL2, 0x00); /* Clear PON flag */
+
+        // Load a known time/date if the RTC needs initialization
         RTC_SetTime(17, 15, 0); /* Set valid 24h time */
         RTC_SetDate(26, 11, 26); /* Set valid date */
     }
@@ -188,11 +201,11 @@ void RTC_Task(void)
 
     raw_sec = I2C_Read(1); /* 0x00: Seconds (ACK) */
     raw_min = I2C_Read(1); /* 0x01: Minutes (ACK) */
-    raw_hr  = I2C_Read(1); /* 0x02: Hours (ACK) */
-    raw_wk  = I2C_Read(1); /* 0x03: Weekday (ACK) */
+    raw_hr = I2C_Read(1); /* 0x02: Hours (ACK) */
+    raw_wk = I2C_Read(1); /* 0x03: Weekday (ACK) */
     raw_day = I2C_Read(1); /* 0x04: Day (ACK) */
     raw_mon = I2C_Read(1); /* 0x05: Month (ACK) */
-    raw_yr  = I2C_Read(0); /* 0x06: Year (NACK final byte) */
+    raw_yr = I2C_Read(0); /* 0x06: Year (NACK final byte) */
 
     I2C_Stop();
 
@@ -202,22 +215,23 @@ void RTC_Task(void)
     }
 
     /* Mask unused control bits and convert BCD to decimal */
-    rtc.second  = bcd2dec(raw_sec & 0x7F);
-    rtc.minute  = bcd2dec(raw_min & 0x7F);
-    rtc.hour    = bcd2dec(raw_hr & 0x3F);
+    rtc.second = bcd2dec(raw_sec & 0x7F);
+    rtc.minute = bcd2dec(raw_min & 0x7F);
+    rtc.hour = bcd2dec(raw_hr & 0x3F);
     rtc.weekday = raw_wk & 0x07;
-    rtc.day     = bcd2dec(raw_day & 0x3F);
-    rtc.month   = bcd2dec(raw_mon & 0x1F);
-    rtc.year    = bcd2dec(raw_yr);
+    rtc.day = bcd2dec(raw_day & 0x3F);
+    rtc.month = bcd2dec(raw_mon & 0x1F);
+    rtc.year = bcd2dec(raw_yr);
 }
 
 RTC_TIME *RTC_GetTime(void)
 {
-    return &rtc;
+    return &rtc; // Return a pointer to the locally stored RTC values
 }
 
 unsigned char RTC_GetRawSeconds(void)
 {
     if (!rtcReady) return 255;
-    return rtc.second;
+
+    return rtc.second; // Return the last successfully stored seconds value
 }
