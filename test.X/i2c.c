@@ -5,6 +5,12 @@
  * Created on 25 November 2026, 16:05
  */
 
+/*
+ * i2c.c
+ * Configures the PIC's MSSP1 peripheral for I2C communication.
+ * Provides START, STOP, read and write functions shared
+ * by the RTC and external EEPROM modules.
+ */
 
 #include <xc.h>
 #include "i2c.h"
