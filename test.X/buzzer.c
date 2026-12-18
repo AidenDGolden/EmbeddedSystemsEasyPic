@@ -5,6 +5,12 @@
  * Created on 01 December 2026, 17:30
  */
 
+/*
+ * buzzer.c
+ * Controls the alarm buzzer using digital output RC2.
+ * Generates two tones by toggling the output at different
+ * rates and checks the RTC for the configured alarm time.
+ */
 
 #include "buzzer.h"
 #include "rtc.h"
