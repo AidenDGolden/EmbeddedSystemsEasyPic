@@ -5,6 +5,12 @@
  * Created on 25 November 2026, 14:29
  */
 
+/*
+ * lcd.c
+ * Controls the 16x2 LCD using a four-bit interface on PORTB.
+ * Sends commands and characters, positions the cursor
+ * and displays temperature values.
+ */
 
 #include <xc.h>
 #define _XTAL_FREQ 8000000UL
