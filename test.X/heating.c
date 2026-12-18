@@ -5,6 +5,12 @@
  * Created on 25 November 2026, 15:31
  */
 
+/*
+ * heating.c
+ * Controls the heating indicator LED on RC0.
+ * Uses RTC time, Day/Night temperature targets and
+ * the heating window to decide when heating is enabled.
+ */
 
 #include <xc.h>
 
